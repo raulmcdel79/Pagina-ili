@@ -124,9 +124,9 @@ const Header: React.FC = () => {
             {/* Derecha:A.T.A.D.centrado encima de la descripción dividida en dos líneas */}
             <div className="flex-1 flex flex-col items-end">
               <div className="flex flex-col items-center max-w-[140px] md:max-w-none">
-                <span className="text-3xl font-bold font-playfair tracking-[0.2em] leading-none text-center">A.T.A.D.</span>
+                <span className="text-3xl font-bold font-playfair tracking-[0.2em] leading-none text-center">ATAD</span>
                 <span className="block text-[10px] tracking-[0.1em] text-brand-light/80 uppercase leading-tight text-center break-words">
-                  <span className="block">Asistenta de Tutores</span>
+                  <span className="block">Asistencia a Tutores</span>
                   <span className="block">de Animales Domésticos</span>
                 </span>
               </div>
