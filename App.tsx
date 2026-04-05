@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -128,6 +129,7 @@ const App: React.FC = () => {
         <Modal isOpen={showWhatsApp} onClose={() => setShowWhatsApp(false)} title="Pedir información por WhatsApp">
           <WhatsAppInfo phone={WHATSAPP_NUMBER} />
         </Modal>
+        <SpeedInsights />
       </div>
     </Router>
   );
