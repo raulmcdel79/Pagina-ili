@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import FAQ from '../components/FAQ.astro';
+import { wa, mail, phone, email, formattedPhone, faqHome } from '../data/site';
+---
+<Base title="Contacto y reservas | Ili · Cuidado de mascotas en Valencia" description="Consulta disponibilidad de cuidados, paseos, alojamiento familiar y duelo animal con Iliana en Valencia. Contacto por WhatsApp, teléfono o correo." path="/contacto" image="sobre-ili.png" breadcrumbs={[{name:'Contacto',path:'/contacto'}]}>
+  <section class="wrap detail-hero" id="contacto"><div><p class="eyebrow">Contacto · Valencia capital</p><h1>¿Cómo puedo ayudarte?</h1><p class="lead">Cuéntame un poco de ti y de tu compañero. Hablaremos de lo que necesita, las fechas y las opciones de cuidado o acompañamiento.</p><div class="actions"><a class="btn" href={wa()}>Escríbeme por WhatsApp</a><a class="btn btn-outline" href={mail()}>Enviar un correo</a></div></div><Photo file="sobre-ili.png" alt="Iliana Nicolón con su perro" eager class="detail-photo" /></section>
+  <section class="section wrap compact"><div class="contact-grid"><div class="soft-box"><h2>Datos de contacto</h2><dl class="contact-list"><dt>WhatsApp y teléfono</dt><dd><a href={'tel:'+phone}>{formattedPhone}</a></dd><dt>Correo electrónico</dt><dd><a href={mail()}>{email}</a></dd><dt>Zona de servicios</dt><dd>Valencia capital. Consulta si puedo atenderte en tu barrio.</dd></dl></div><div class="soft-box"><h2>Para organizar tu reserva</h2><p>Si necesitas cuidados para un perro o gato, puedes incluir en tu primer mensaje:</p><ul class="check-list"><li>Tipo de servicio y fechas.</li><li>Zona de Valencia.</li><li>Edad, rutinas y necesidades de tu animal.</li></ul><p>Para el acompañamiento en duelo, basta con decirme que te interesa el servicio. No es necesario explicar información personal en el primer mensaje.</p><a class="text-link" href={wa()}>Empezar una consulta</a></div></div></section>
+  <FAQ items={faqHome.slice(0,2)} title="Información sobre las reservas" />
+</Base>

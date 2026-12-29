@@ -1,0 +1,113 @@
+export type Faq = { question: string; answer: string };
+export type Service = {
+  slug: string; name: string; title: string; description: string; intro: string;
+  photo: string; alt: string; suitable: string; details: string[];
+  approach: string; faqs: Faq[];
+};
+export const services: Service[] = [
+  {
+    slug: 'paseador-perros-valencia', name: 'Paseos personalizados',
+    title: 'Paseadora de perros en Valencia',
+    description: 'Paseos individuales para perros en Valencia, adaptados a su edad, energía y rutina. Información y disponibilidad con Ili.',
+    intro: 'Un paseo no es solo salir a la calle. Es tiempo para olfatear, explorar y disfrutar del entorno a su propio ritmo. Cada perro tiene una historia y unas necesidades distintas.',
+    photo: 'perro-paseo-valencia-1.png', alt: 'Perro durante uno de los paseos de Ili',
+    suitable: 'Para perros de diferentes edades y niveles de energía, y familias que necesitan ayuda para incorporar paseos a su rutina diaria.',
+    details: ['Paseos individuales adaptados a su ritmo y energía.', 'Rutas seguras y variadas, respetando sus necesidades.', 'Socialización controlada si la familia lo desea y resulta apropiada.', 'Resumen del paseo y fotos para la familia.'],
+    approach: 'Antes del primer paseo, me interesa conocer su rutina, los lugares habituales, sus preferencias y cualquier situación que le incomode. Así podemos acordar una experiencia adecuada para él.',
+    faqs: [
+      { question: '¿Paseas a varios perros juntos?', answer: 'El servicio de paseo personalizado se realiza de forma individual para adaptar el ritmo y la atención.' },
+      { question: '¿Puedo reservar paseos regulares?', answer: 'Sí, podemos valorar una rutina de paseos recurrentes según la disponibilidad y las necesidades de tu perro.' },
+      { question: '¿Cuánto cuesta un paseo?', answer: 'Consulta indicando la duración, zona y frecuencia que necesitas para conocer las condiciones de tu servicio.' }
+    ]
+  },
+  {
+    slug: 'guarderia-canina-valencia', name: 'Guardería diurna',
+    title: 'Guardería canina diurna en Valencia',
+    description: 'Cuidado de día para perros en Valencia, con descanso, juegos supervisados y comunicación con su familia. Consulta disponibilidad.',
+    intro: 'Si tu perro pasa muchas horas solo mientras trabajas, el cuidado diurno puede ofrecerle compañía, juego y descanso en una rutina adaptada a él.',
+    photo: 'perro-guarderia-valencia-2.png', alt: 'Perro atendido durante una jornada de cuidado diurno',
+    suitable: 'Para familias que trabajan, tienen compromisos puntuales o buscan compañía durante unas horas para su perro.',
+    details: ['Actividades y juegos supervisados.', 'Momentos de descanso y tranquilidad.', 'Grupos reducidos y compatibles cuando corresponda.', 'Información, fotografías y vídeos durante el cuidado.'],
+    approach: 'Hablaremos primero de su carácter, hábitos, convivencia con otros perros y horarios. La compatibilidad y las necesidades de cada animal determinan si el servicio puede ser adecuado.',
+    faqs: [
+      { question: '¿Cómo puedo reservar un día de guardería?', answer: 'Contáctame con la fecha, horario y las necesidades de tu perro. Te confirmaré la disponibilidad y cómo preparar el encuentro.' },
+      { question: '¿Y si mi perro necesita tranquilidad?', answer: 'Valoramos su forma de relacionarse, sus rutinas y sus momentos de descanso antes de acordar el cuidado.' },
+      { question: '¿Puedo recibir noticias durante el día?', answer: 'Sí, mantengo comunicación con la familia y comparto fotos y vídeos durante el servicio.' }
+    ]
+  },
+  {
+    slug: 'hotel-perros-valencia', name: 'Alojamiento familiar',
+    title: 'Hotel y alojamiento familiar para perros en Valencia',
+    description: 'Consulta el cuidado nocturno y las estancias familiares para perros en Valencia, con rutinas adaptadas y comunicación diaria.',
+    intro: 'Cuando viajas, quieres saber que tu compañero está acompañado y que sus rutinas se respetan. La propuesta de Ili es un cuidado familiar y sin jaulas, acordado con cada familia.',
+    photo: 'perro-hotel-valencia-1.png', alt: 'Perro atendido durante una estancia de cuidado familiar',
+    suitable: 'Para familias que tienen un viaje, un fin de semana fuera u otras fechas en las que necesitan organizar el cuidado de su perro.',
+    details: ['Entorno de hogar y atención personalizada.', 'Rutinas de alimentación, paseo y descanso acordadas previamente.', 'Juego y compañía según el carácter del perro.', 'Actualizaciones sobre cómo está tu compañero.'],
+    approach: 'Antes de confirmar una estancia, revisamos sus hábitos, alimentación, necesidades particulares, compatibilidad y contactos de su familia. Consulta disponibilidad y condiciones para las fechas concretas.',
+    faqs: [
+      { question: '¿Puedo consultar una estancia de varias noches?', answer: 'Sí. Indícame las fechas de entrada y salida para valorar disponibilidad y condiciones de la estancia.' },
+      { question: '¿Se mantienen sus rutinas?', answer: 'La idea es respetar sus horarios y rutinas en la medida en que se hayan acordado antes del cuidado.' },
+      { question: '¿Cómo sabré si mi perro está bien?', answer: 'Mantendremos contacto durante la estancia con información y actualizaciones sobre su día.' }
+    ]
+  },
+  {
+    slug: 'cuidado-gatos-valencia', name: 'Cuidado de gatos',
+    title: 'Cuidadora de gatos en Valencia',
+    description: 'Cuidado personalizado de gatos en Valencia. Cuéntame sus rutinas, carácter y las fechas para encontrar la opción adecuada.',
+    intro: 'Cada gato tiene una forma distinta de relacionarse con su entorno. Algunos buscan compañía y otros necesitan espacio y tranquilidad. La atención debe adaptarse a su carácter, rutinas y necesidades.',
+    photo: 'gato-residencia-valencia-1.png', alt: 'Gato de la comunidad de animales atendidos por Ili',
+    suitable: 'Para tutores de gatos que necesitan organizar sus cuidados durante una ausencia, unas vacaciones o una situación concreta.',
+    details: ['Atención a sus rutinas habituales de alimentación y descanso.', 'Respeto de su espacio y preferencias.', 'Seguimiento de sus necesidades particulares.', 'Comunicación con la familia.'],
+    approach: 'Cuéntame las fechas, el carácter de tu gato, su alimentación y si tiene necesidades específicas. Valoraremos qué modalidad de cuidado resulta adecuada antes de organizarlo.',
+    faqs: [
+      { question: '¿Atiendes a gatos que no conocen a otras personas?', answer: 'Podemos valorar cómo se relaciona tu gato con personas nuevas y acordar un cuidado que respete sus tiempos.' },
+      { question: '¿Cómo se organizan los cuidados durante mis vacaciones?', answer: 'Escríbeme con las fechas, la zona y sus rutinas. Te confirmaré qué opciones puedo ofrecerte.' },
+      { question: '¿Puedo consultar necesidades de medicación?', answer: 'Sí. Indícame la pauta de su veterinario para valorar previamente si puedo adaptarme a sus necesidades.' }
+    ]
+  },
+  {
+    slug: 'cuidados-especiales-mascotas-valencia', name: 'Cuidados especiales',
+    title: 'Cuidados especiales de mascotas en Valencia',
+    description: 'Cuidados personalizados para animales mayores o con necesidades específicas en Valencia. Apoyo según las pautas de su veterinario.',
+    intro: 'Hay animales que requieren más paciencia, una rutina especial o ayuda adicional en sus cuidados cotidianos. Ofrezco atención individualizada y comunicación con su familia.',
+    photo: 'perro-cuidados-especiales-valencia-1.png', alt: 'Perro atendido por Ili con cuidados personalizados',
+    suitable: 'Para familias con animales mayores, necesidades particulares de cuidado o tratamientos prescritos por su profesional veterinario.',
+    details: ['Rutinas ajustadas a sus necesidades y descanso.', 'Seguimiento de los cuidados previamente acordados.', 'Valoración de ayuda con medicación prescrita por su veterinario, cuando proceda.', 'Comunicación con la familia y coordinación con su clínica si es necesario.'],
+    approach: 'Las necesidades concretas se revisan antes de aceptar el servicio. Cualquier ayuda relacionada con la medicación se ajustará a la pauta veterinaria y a lo que pueda realizarse de forma segura y autorizada. No ofrezco diagnóstico ni tratamiento veterinario.',
+    faqs: [
+      { question: '¿Puedes cuidar de animales mayores?', answer: 'Sí, valoramos la movilidad, rutinas, descanso y necesidades de cada animal antes de confirmar el servicio.' },
+      { question: '¿Puedes ayudar con medicación?', answer: 'Podemos valorar la ayuda con una pauta veterinaria ya prescrita, según el caso y las condiciones del servicio.' },
+      { question: '¿Sustituye a una consulta veterinaria?', answer: 'No. Los cuidados son complementarios a la atención profesional veterinaria y no incluyen diagnóstico ni prescripción.' }
+    ]
+  },
+  {
+    slug: 'acompanamiento-veterinario-valencia', name: 'Visitas al veterinario',
+    title: 'Acompañamiento a visitas veterinarias en Valencia',
+    description: 'Ayuda para organizar y acompañar a tu mascota en sus citas veterinarias en Valencia. Consulta fecha, clínica y necesidades.',
+    intro: 'A veces resulta complicado compaginar una revisión veterinaria con los horarios del día a día. Puedo ayudarte a organizar y acompañar a tu animal en las visitas previamente acordadas.',
+    photo: 'perro-cuidados-especiales-valencia-2.png', alt: 'Perro de la comunidad de Ili que recibe atención personalizada',
+    suitable: 'Para familias que necesitan apoyo con una cita programada, revisión o gestión relacionada con su clínica veterinaria.',
+    details: ['Organización previa de la cita y del acompañamiento.', 'Manejo tranquilo y respetuoso.', 'Recogida de informes o indicaciones, cuando proceda.', 'Comunicación a la familia de la información facilitada por la clínica.'],
+    approach: 'Acordamos la clínica, cita, transporte y las autorizaciones necesarias antes del servicio. Las decisiones clínicas corresponden al veterinario y a la persona responsable del animal.',
+    faqs: [
+      { question: '¿Acompañas a mi animal durante la consulta?', answer: 'Es parte del servicio cuando se ha acordado y la clínica lo permite.' },
+      { question: '¿Se puede solicitar para una urgencia?', answer: 'Este servicio se coordina previamente. Ante una urgencia, contacta directamente con un centro veterinario.' },
+      { question: '¿Cómo recibo las indicaciones del veterinario?', answer: 'Podemos acordar cómo trasladarte la información que facilite la clínica, siguiendo sus indicaciones.' }
+    ]
+  },
+  {
+    slug: 'estimulacion-cognitiva-perros-valencia', name: 'Juegos cognitivos',
+    title: 'Juegos y estimulación cognitiva para perros en Valencia',
+    description: 'Sesiones de juegos de olfato, puzles y actividades adaptadas a tu perro en Valencia. Consulta con Ili.',
+    intro: 'El juego es también una oportunidad para explorar el mundo y relacionarse de una forma positiva. Las actividades se adaptan a la edad, intereses y nivel de cada perro.',
+    photo: 'perro-paseo-valencia-3.png', alt: 'Perro de Ili disfrutando de una actividad',
+    suitable: 'Para familias que desean incorporar actividades de olfato, descubrimiento y entretenimiento a la rutina de su perro.',
+    details: ['Juegos de olfato y búsqueda adaptados.', 'Puzles y juguetes interactivos adecuados al perro.', 'Actividades a su ritmo con pausas.', 'Ejercicios que favorecen el vínculo y una experiencia positiva.'],
+    approach: 'Priorizo actividades que el perro pueda disfrutar sin forzarlo. Si existe un problema de conducta o de salud, conviene valorarlo con el profesional que corresponda.',
+    faqs: [
+      { question: '¿Sirve para perros mayores?', answer: 'Las actividades pueden adaptarse a su energía y movilidad, siempre que resulte apropiado para sus necesidades.' },
+      { question: '¿Es un servicio de adiestramiento?', answer: 'La propuesta está centrada en juegos y estimulación adaptada; no sustituye un tratamiento especializado de conducta.' },
+      { question: '¿Cómo consulto una sesión?', answer: 'Cuéntame cómo es tu perro, sus intereses y qué te gustaría incorporar a su rutina.' }
+    ]
+  }
+];

@@ -1,0 +1,10 @@
+---
+import Photo from './Photo.astro';
+const { review, short = false } = Astro.props;
+const quote = short && review.quote.length > 255 ? review.quote.slice(0, 255).replace(/\s\S*$/, '') + '…' : review.quote;
+---
+<figure class="review">
+  <span class="quote-mark" aria-hidden="true">“</span>
+  <blockquote>{quote}</blockquote>
+  <figcaption><Photo file={review.image} alt="" sizes="48px" /><div><strong>{review.author}</strong><small>{review.service}</small></div></figcaption>
+</figure>

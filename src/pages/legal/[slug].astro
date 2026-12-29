@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { email, mail } from '../../data/site';
+export function getStaticPaths() { return [
+  { params:{slug:'aviso-legal'},props:{title:'Aviso legal'} },
+  { params:{slug:'privacidad'},props:{title:'Política de privacidad'} },
+  { params:{slug:'cookies'},props:{title:'Política de cookies'} },
+]; }
+const { title } = Astro.props;
+const slug = Astro.params.slug;
+const path = '/legal/' + slug;
+---
+<Base title={title+' | Ili'} description={'Información sobre '+title.toLowerCase()+' del sitio web de Ili.'} path={path} noindex breadcrumbs={[{name:title,path}]}>
+  <article class="wrap narrow legal-page section">
+    <h1>{title}</h1>
+    {slug==='aviso-legal' ? <>
+      <p><strong>Titular del sitio:</strong> Iliana Nicolón Fiol · A.T.A.D. · Valencia. Contacto: <a href={mail()}>{email}</a>.</p>
+      <p><strong>Nota para la versión de revisión:</strong> la titular debe comprobar y completar, si corresponde, los datos identificativos y condiciones legales antes de publicar esta versión en producción.</p>
+      <h2>Uso del sitio</h2><p>El sitio presenta los servicios de cuidado de animales y acompañamiento en duelo de Ili. Las reservas se acuerdan directamente con la titular, según disponibilidad y condiciones de cada servicio.</p>
+      <h2>Contenidos</h2><p>Las fotografías, ilustraciones, textos, marca y recursos se mantienen conforme a los derechos y permisos de sus respectivos titulares.</p>
+      <h2>Enlaces externos</h2><p>La web incluye enlaces a servicios externos como redes sociales, WhatsApp y la revista digital. Al acceder a ellos se aplican las condiciones de sus prestadores.</p>
+    </> : slug==='privacidad' ? <>
+      <p><strong>Responsable:</strong> Iliana Nicolón Fiol. Contacto: <a href={mail()}>{email}</a>.</p>
+      <p><strong>Nota para la versión de revisión:</strong> la titular debe validar este texto y completar la información sobre el tratamiento de datos antes de publicar la nueva web.</p>
+      <h2>Contacto y consultas</h2><p>La versión actual de esta web no incorpora formularios que envíen datos automáticamente. Los enlaces de contacto permiten abrir tu cliente de correo o WhatsApp para enviar voluntariamente una consulta a Ili. Puedes decidir qué información incluir.</p>
+      <h2>Finalidad</h2><p>Las consultas se utilizan para responder a las solicitudes, valorar la disponibilidad y organizar los servicios que se acuerden con la familia.</p>
+      <h2>Servicios de terceros</h2><p>El correo electrónico, WhatsApp, las redes sociales y la revista digital tienen sus propias condiciones y políticas. La web no carga herramientas de seguimiento publicitario ni de analítica opcional en esta versión.</p>
+      <h2>Consultas sobre privacidad</h2><p>Si tienes preguntas sobre el tratamiento de tus datos o deseas contactar para ejercer tus derechos, puedes escribir a Ili desde la <a href="/contacto">página de contacto</a>.</p>
+    </> : <>
+      <h2>Uso de cookies en esta web</h2><p>Esta versión del sitio no utiliza cookies de analítica ni de publicidad, ni carga rastreadores de terceros para medir la navegación.</p><p>Los enlaces a redes sociales, WhatsApp y la revista son externos. Al abrirlos, se aplican las políticas de esos servicios.</p><h2>Gestión de cookies</h2><p>Puedes consultar y gestionar las cookies de los sitios web desde la configuración de tu navegador. Si se incorporan herramientas opcionales de analítica o publicidad, se actualizará esta información y se habilitará el consentimiento correspondiente antes de su uso.</p><p>Si tienes preguntas, puedes contactar con Ili desde la <a href="/contacto">página de contacto</a>.</p>
+    </>}
+  </article>
+</Base>

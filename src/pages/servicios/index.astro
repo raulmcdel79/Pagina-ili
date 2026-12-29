@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ContactCTA from '../../components/ContactCTA.astro';
+import { services } from '../../data/services';
+---
+<Base title="Servicios de cuidado de mascotas en Valencia | Ili" description="Descubre los servicios de Ili en Valencia: paseos individuales, guardería, alojamiento familiar, cuidado de gatos, necesidades especiales y más." path="/servicios" breadcrumbs={[{name:'Servicios',path:'/servicios'}]}>
+  <section class="wrap page-intro"><p class="eyebrow">Valencia capital</p><h1>Servicios de cuidado de mascotas en Valencia</h1><p class="lead">Cada animal y cada familia son únicos. Estos son los cuidados que podemos valorar juntos según vuestra situación y disponibilidad.</p></section>
+  <section class="wrap section compact"><div class="service-grid">{services.map(service => <ServiceCard service={service} />)}</div></section>
+  <section class="wrap section compact"><div class="soft-box"><h2>Un cuidado que va más allá de la rutina.</h2><p>También te acompaño cuando necesitas apoyo emocional tras la pérdida de un animal querido.</p><a class="btn btn-outline" href="/duelo-animal">Acompañamiento en duelo animal</a></div></section>
+  <ContactCTA />
+</Base>

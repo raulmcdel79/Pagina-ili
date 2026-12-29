@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Review from '../components/Review.astro';
+import FAQ from '../components/FAQ.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { services } from '../data/services';
+import { testimonials, articles } from '../data/editorial';
+import { wa, faqHome } from '../data/site';
+---
+<Base title="Cuidadora de mascotas en Valencia | Ili · Perros y gatos" description="Cuidado personalizado de perros y gatos en Valencia. Paseos individuales, guardería, alojamiento familiar, cuidados especiales y acompañamiento en duelo animal con Ili." path="/" image="sobre-ili.png">
+  <section class="hero wrap" id="inicio">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="location-dot"></span> Valencia capital · Cuidado personalizado</p>
+      <h1>Cuidado de mascotas en Valencia, <em>con cariño y respeto.</em></h1>
+      <p class="lead">Soy Ili. Acompaño a tu perro o gato con una atención que respeta su carácter, sus rutinas y vuestro vínculo. Para que tú también puedas estar tranquilo.</p>
+      <div class="actions"><a class="btn" href={wa()}>Consultar disponibilidad</a><a class="btn btn-outline" href="/servicios">Ver servicios</a></div>
+      <ul class="hero-checks"><li>Atención individualizada</li><li>Comunicación con las familias</li><li>Formación en bienestar animal</li></ul>
+    </div>
+    <div class="hero-visual">
+      <Photo file="sobre-ili.png" alt="Iliana Nicolón abrazando a su compañero animal" eager sizes="(max-width: 700px) 90vw, 45vw" class="hero-photo" />
+      <div class="hero-caption"><span class="caption-line"></span><span><strong>Iliana Nicolón</strong><small>La persona que cuidará de tu compañero.</small></span></div>
+    </div>
+  </section>
+  <section class="value-strip"><div class="wrap value-inner"><p><a href="/servicios"><strong>Paseos y cuidados</strong><span>En Valencia capital</span></a></p><p><a href="/sobre-ili"><strong>Conoce a Ili</strong><span>Experiencia y formación</span></a></p><p><a href="/duelo-animal"><strong>Duelo animal</strong><span>Escucha y acompañamiento</span></a></p></div></section>
+  <section class="section wrap" id="servicios">
+    <div class="section-head"><div><p class="eyebrow">Servicios</p><h2>A su lado, cuando no puedes estar.</h2><p>Elige el cuidado que necesitas. Lo adaptamos a tu compañero y a tu situación.</p></div><a class="text-link" href="/servicios">Todos los servicios</a></div>
+    <div class="service-grid">{services.slice(0, 6).map(service => <ServiceCard service={service} />)}</div>
+    <div class="strip-link"><a class="text-link" href={'/servicios/' + services[6].slug}>También: {services[6].name}</a></div>
+  </section>
+  <section class="section grief-section" id="duelo">
+    <div class="wrap feature-grid">
+      <Photo file="muerte-duelo-animal-perdida-mascota.png" alt="Ilustración de Ili y su compañero animal, con un arcoíris al fondo" sizes="(max-width: 780px) 95vw, 50vw" class="feature-photo" />
+      <div class="feature-copy"><p class="eyebrow">Acompañamiento en duelo animal</p><h2>Porque el amor no termina con la despedida.</h2><p>Perder a un compañero animal puede ser uno de los momentos más difíciles de nuestra vida. Te ofrezco un espacio de escucha, respeto y acompañamiento, sin juicios.</p><a class="btn" href="/duelo-animal">Conocer el acompañamiento</a></div>
+    </div>
+  </section>
+  <section class="section wrap" id="sobre-ili">
+    <div class="feature-grid reverse"><div class="feature-copy"><p class="eyebrow">Sobre mí</p><h2>Hola, soy Iliana.</h2><p>Nací en Uruguay y me formé en Enfermería y Comunicación Social. Mi compañero Teo me enseñó cuánto puede transformar la vida el vínculo entre humanos y animales.</p><p>Mi formación en etología, psicología canina, nutrición animal y acompañamiento en duelo me ayuda a cuidar desde una mirada humana, sensible y respetuosa.</p><a class="text-link" href="/sobre-ili">Conoce mi historia y formación</a></div><Photo file="foto-portada.png" alt="Ilustración original de perros, gatos y otros compañeros animales en un hogar" class="feature-photo" /></div>
+  </section>
+  <section class="section reviews-section" id="opiniones"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Opiniones de familias</p><h2>Historias que nos acompañan.</h2></div><a class="text-link" href="/opiniones">Leer todos los testimonios</a></div><div class="review-grid">{[testimonials[1],testimonials[0],testimonials[2]].map(review => <Review review={review} />)}</div></div></section>
+  <section class="section wrap" id="revista"><div id="revista-cards"></div><div class="section-head"><div><p class="eyebrow">Revista T.E.O.</p><h2>Transforma, educa, orienta.</h2><p>Ideas para cuidar y comprender mejor a nuestros compañeros.</p></div><a class="text-link" href="/revista">Ver revista y artículos</a></div><div class="article-grid">{articles.map(article => <article class="article-card"><a href={'/revista/' + article.slug}><Photo file={article.image} alt={article.alt} sizes="(max-width: 680px) 100vw, 33vw" /><h3>{article.title}</h3></a><p>{article.description}</p></article>)}</div></section>
+  <FAQ items={faqHome} title="Preguntas frecuentes sobre el cuidado animal" />
+  <div id="contact-header"></div><ContactCTA />
+</Base>
