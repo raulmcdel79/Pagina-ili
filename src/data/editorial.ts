@@ -13,7 +13,7 @@ export const articles = [
   {
     slug: 'preparar-estancia-perro', title: 'Cómo preparar la estancia de tu perro cuando viajas',
     description: 'Qué información y objetos preparar antes de dejar a tu perro al cuidado de otra persona, para facilitar una estancia tranquila.',
-    image: 'perro-hotel-valencia-2.png', alt: 'Perro de la comunidad de Ili en una estancia de cuidado',
+    image: 'ilustracion-preparar-estancia.webp', alt: 'Ilustración de un perro y sus pertenencias preparadas para una estancia',
     intro: 'Organizar los cuidados de tu perro con tiempo ayuda a que su rutina resulte más familiar y a que puedas disfrutar de tu viaje con tranquilidad.',
     sections: [
       { title: 'Comparte sus rutinas', text: 'Anota los horarios habituales de comida, paseos y descanso. Explica qué lugares le gustan, cuáles evita y cómo suele responder ante otros animales o personas. Cuanta más información útil compartas antes, más fácil será adaptar el cuidado.' },
@@ -25,7 +25,7 @@ export const articles = [
   {
     slug: 'elegir-cuidadora-mascotas', title: 'Qué preguntar antes de elegir una cuidadora de mascotas',
     description: 'Preguntas prácticas para conocer cómo se organiza el cuidado de tu animal y elegir una opción que respete sus necesidades.',
-    image: 'perro-paseo-valencia-2.png', alt: 'Perro durante un paseo de la comunidad de Ili',
+    image: 'cuidados-perro.png', alt: 'Ilustración de una cuidadora atendiendo a sus compañeros animales',
     intro: 'Confiar el cuidado de un compañero animal a otra persona exige tiempo y comunicación. Antes de decidir, conviene conversar sobre lo que realmente necesita.',
     sections: [
       { title: 'Conocer a la persona', text: 'Pregunta por su experiencia, su manera de trabajar y cómo se adapta a distintos animales. Hablar de las rutinas reales de tu compañero es más útil que buscar una respuesta idéntica para todos.' },
@@ -37,7 +37,7 @@ export const articles = [
   {
     slug: 'duelo-animal-respetar-vinculo', title: 'Duelo animal: respetar lo que significa perder a un compañero',
     description: 'Una reflexión sobre el vínculo humano-animal y la importancia de encontrar un espacio de escucha tras una pérdida.',
-    image: 'muerte-duelo-animal-perdida-mascota.png', alt: 'Imagen de acompañamiento en el duelo animal',
+    image: 'muerte-duelo-animal-perdida-mascota.png', alt: 'Ilustración de una persona abrazando a su compañero animal',
     intro: 'Un animal de compañía forma parte de muchas de nuestras rutinas y recuerdos. Su ausencia puede cambiar la forma en que vivimos momentos cotidianos.',
     sections: [
       { title: 'El vínculo es único', text: 'No hay dos historias iguales. La relación que construimos con un compañero animal tiene un significado personal y merece respeto, sea cual sea la especie o el tiempo compartido.' },

@@ -6,12 +6,12 @@ const input = 'public/imagenes';
 const out = 'public/opt';
 await mkdir(out, { recursive: true });
 await mkdir('src/data', { recursive: true });
-const files = (await readdir(input)).filter(f => /\.png$/i.test(f));
+const files = (await readdir(input)).filter(f => /\.(png|webp)$/i.test(f));
 const manifest = {};
 for (const file of files) {
   const img = sharp(join(input, file));
   const meta = await img.metadata();
-  const base = file.slice(0, -4).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const base = file.replace(/\.(png|webp)$/i, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const sizes = [...new Set([360, 720, 1200, 1600].map(w => Math.min(w, meta.width)))];
   const variants = [];
   for (const width of sizes) {
