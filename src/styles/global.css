@@ -176,6 +176,7 @@ ul,ol { padding-left: 1.35rem; }
 .price-card.featured { border: 2px solid #b7756d; }
 .price { font-family:var(--heading); font-size:clamp(2.7rem,5vw,4.2rem); line-height:1.3; color: var(--rose); margin: 0 0 10px; }
 .price-card p { color:var(--muted); }
+.price-note { margin-top:12px; color:var(--muted); font-size:.84rem; }
 .step-heading { margin-top: 46px; }
 .steps { list-style:none; padding:0; margin:22px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
 .steps li { display:flex; gap:16px; padding:20px; border-top:1px solid #ceada5; }

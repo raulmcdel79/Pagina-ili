@@ -28,12 +28,18 @@ async function walk(dir){
       assert($('html').attr('lang')==='es',route+' wrong language');
       assert($('main').text().trim().length>100,route+' empty HTML content');
       assert(!/600 000 000|Calle de ejemplo|G-XXXXXXXXXX/.test($.html()),route+' placeholder SEO data');
-      assert(!/\b\d{8}[A-Z]\b/.test($('main').text()),route+' contains a personal ID pattern');
+      const mainContent=$('main').clone();
+      // The authorized fiscal identifier is intentionally disclosed in the legal notice only.
+      const idFields=mainContent.find('[data-legal-nif]');
+      if(route==='/legal/aviso-legal'){assert(idFields.length===1,route+' missing/repeated fiscal identifier');idFields.remove();}
+      else assert(idFields.length===0,route+' fiscal identifier outside legal notice');
+      assert(!/\b(?:[XYZ]\d{7}|\d{8})[A-Z]\b/i.test(mainContent.text()),route+' contains an unexpected personal ID pattern');
       $('script[type="application/ld+json"]').each((_,e)=>{try{JSON.parse($(e).html());}catch{assert(false,route+' invalid JSON-LD');}});
       $('img').each((_,e)=>{assert(e.attribs.alt!==undefined,route+' image without alt');assert(e.attribs.width&&e.attribs.height,route+' image without dimensions');if(e.attribs.src?.startsWith('/'))refs.push([route,e.attribs.src]);for(const candidate of (e.attribs.srcset??'').split(',')){const v=candidate.trim().split(/\s+/)[0];if(v?.startsWith('/'))refs.push([route,v]);}});
       $('a[href]').each((_,e)=>{const href=e.attribs.href;if(href.startsWith('/')&&!href.startsWith('//'))refs.push([route,href]);if(href.startsWith('https://wa.me/'))assert(/^https:\/\/wa\.me\/34\d{9}\?/.test(href),route+' malformed Spanish WhatsApp URL');});
       if(process.env.VERCEL_ENV!=='preview'&&!route.startsWith('/legal/')&&route!=='/404')assert(!noindex,route+' inadvertently noindex');
       if(route.startsWith('/legal/')||route==='/404')assert(noindex,route+' should not be indexed');
+      if(process.env.VERCEL_ENV==='production'&&route.startsWith('/legal/'))assert(!$('main').text().includes('Versión para revisión:'),route+' legal validation still pending');
     }
   }
 }

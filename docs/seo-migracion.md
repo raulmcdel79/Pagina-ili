@@ -20,6 +20,12 @@
 - Se omiten las cifras antiguas de animales atendidos, porcentaje de repetición y años de experiencia hasta que Ili las confirme. El formulario previo de newsletter era un flujo de email manual; ahora se explica correctamente como solicitud de novedades, no una suscripción automática.
 - No se han contratado herramientas ni creado cuentas de Google. No se garantiza primera posición ni indexación inmediata.
 
+## Actualización de revisión legal (29/12/2026)
+- La titularidad, los datos fiscales reutilizados y el domicilio profesional han sido confirmados por Raúl; no se muestran datos identificativos fuera del aviso legal.
+- Las tarifas de duelo son precios finales; el contacto se gestiona por WhatsApp y correo.
+- Política de privacidad ampliada (finalidades, bases, conservación, proveedores, derechos y transferencias), aviso legal y cookies revisados como borradores.
+- Confirmar la autorización/inscripción aplicable a guardería y alojamiento y validar las prácticas reales de tratamiento y contratos de proveedores (incluidas las garantías de transferencias). Los datos fiscales y el domicilio se incorporan mediante variables privadas de Vercel: `ILI_LEGAL_NIF`, `ILI_LEGAL_ADDRESS` y, si procede, `ILI_LEGAL_REGISTRATION`. Activar `ILI_LEGAL_REVIEWED=true` únicamente tras el visto bueno final. No guardar datos identificativos en GitHub.
+
 ## Checklist Vercel
 1. Abrir la Preview de la rama seo-2027. Comprobar escritorio, móvil, enlaces y archivos generados. Revisar que el entorno Preview tiene noindex.
 2. Confirmar configuración del proyecto: Astro, Node >=22.12, npm ci, build npm run build, salida dist. La rama de producción sigue siendo main.
