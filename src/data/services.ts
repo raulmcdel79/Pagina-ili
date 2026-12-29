@@ -1,3 +1,21 @@
+export const plannedSummaries: Record<string, string> = {
+  'paseador-perros-valencia': 'Paseos individuales adaptados a la edad, energía y rutina de cada perro.',
+  'guarderia-canina-valencia': 'Cuidado diurno respetuoso, con juego, descanso y compañía.',
+  'hotel-perros-valencia': 'Una propuesta de alojamiento familiar, con rutinas adaptadas y visita previa.',
+  'cuidado-gatos-valencia': 'Atención personalizada que respeta el carácter, el espacio y las rutinas de cada gato.',
+  'cuidados-especiales-animales-valencia': 'Cuidados adaptados a animales mayores y necesidades específicas, según pautas veterinarias.',
+  'acompanamiento-veterinario-valencia': 'Apoyo a las familias para organizar visitas veterinarias programadas.',
+  'estimulacion-cognitiva-perros-valencia': 'Juegos de olfato, descubrimiento y actividades adaptadas a cada perro.',
+};
+export const plannedApproaches: Record<string, string> = {
+  'paseador-perros-valencia': 'La propuesta parte de conocer las rutinas, preferencias y necesidades del perro para adaptar cada paseo.',
+  'guarderia-canina-valencia': 'La compatibilidad, el carácter, los hábitos y el descanso de cada animal serían la base del cuidado diurno.',
+  'hotel-perros-valencia': 'El planteamiento del alojamiento contempla una visita previa obligatoria junto al tutor y una adaptación progresiva al espacio, con especial atención a los hábitos, la alimentación y la compatibilidad.',
+  'cuidado-gatos-valencia': 'El cuidado propuesto tendría en cuenta las rutinas, el carácter, la alimentación y las necesidades específicas del gato.',
+  'cuidados-especiales-animales-valencia': 'Se valorarían previamente cada necesidad y las indicaciones del profesional veterinario. No incluye diagnóstico, prescripción ni tratamiento veterinario.',
+  'acompanamiento-veterinario-valencia': 'El enfoque contempla acordar previamente la cita, el transporte y las autorizaciones pertinentes. Las decisiones clínicas corresponden al veterinario y al tutor.',
+  'estimulacion-cognitiva-perros-valencia': 'La idea es favorecer actividades que el perro disfrute sin forzarlo. No sustituye una valoración profesional de salud o conducta.',
+};
 export type Faq = { question: string; answer: string };
 export type Service = {
   slug: string; name: string; title: string; description: string; intro: string;

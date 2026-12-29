@@ -17,9 +17,13 @@ Sitio público multipágina de Ili. Generado en HTML estático con Astro para Ve
 - `src/layouts/Base.astro`: cabecera, pie y metadatos por página.
 - `src/styles/global.css`: diseño, paleta y adaptación móvil.
 - `public/imagenes/`: originales; no se modifican. Las variantes `public/opt/` se generan durante el build.
-- Los componentes React de la antigua SPA que siguen en la raíz son históricos y no se montan en producción. En `/legal/` hay textos preliminares sin reproducir datos identificativos personales del código antiguo; la titular debe validarlos antes de publicar.
+- Los componentes React de la antigua SPA que siguen en la raíz son históricos y no se montan en producción. Las páginas legales de la fase informativa no muestran identificadores fiscales ni domicilio. Los diplomas ya publicados se conservan.
 
 ## Publicación
+La fase informativa es el modo predeterminado: mantiene las páginas de las propuestas, la revista, los artículos y la información de contacto editorial. No muestra precios, enlaces de reserva por WhatsApp ni datos fiscales.
+
+La activación comercial requiere completar y revisar previamente la situación fiscal y administrativa, y configurar en el entorno privado de producción `ILI_COMMERCIAL_ENABLED=true`, `ILI_LEGAL_REVIEWED=true`, `ILI_LEGAL_NIF`, `ILI_LEGAL_ADDRESS` e `ILI_LEGAL_REGISTRATION`. Los datos fiscales de configuración no se incorporan al repositorio público. La compilación impide una activación incompleta. Revisar también los textos legales antes del cambio.
+
 Mantener la rama de producción `main` hasta revisar la propuesta y su Preview en Vercel. La configuración de Vercel genera `dist` con URLs limpias, sin fallback SPA. No requiere claves de Gemini, API, ni servicios de Google.
 
 Antes del merge, consultar [plan de migración SEO](docs/seo-migracion.md). Las páginas no legales están incluidas en el sitemap de producción; las páginas legales y el error 404 son noindex. En un build con VERCEL_ENV=preview todas las páginas llevan noindex.

@@ -1,6 +1,7 @@
 ---
 import Photo from './Photo.astro';
-import type { Service } from '../data/services';
+import { plannedSummaries, type Service } from '../data/services';
+import { commercialEnabled } from '../data/site';
 const { service } = Astro.props as { service: Service };
 ---
 <article class="service-card">
@@ -9,7 +10,7 @@ const { service } = Astro.props as { service: Service };
   </a>
   <div class="card-body">
     <h3><a href={'/servicios/' + service.slug}>{service.name}</a></h3>
-    <p>{service.description.split('. ')[0].replace(/\.$/, '')}.</p>
+    <p>{commercialEnabled ? service.description.split('. ')[0].replace(/\.$/, '') + '.' : plannedSummaries[service.slug]}</p>
     <a class="text-link" href={'/servicios/' + service.slug}>Conocer servicio</a>
   </div>
 </article>

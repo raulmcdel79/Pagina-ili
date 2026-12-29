@@ -4,6 +4,8 @@ import { load } from 'cheerio';
 const base='https://www.iliasistentadeanimales.es';
 const root='dist';
 const checks=[];
+const commercialEnabled=process.env.ILI_COMMERCIAL_ENABLED==='true';
+if(commercialEnabled && !(process.env.ILI_LEGAL_REVIEWED==='true' && process.env.ILI_LEGAL_NIF?.trim() && process.env.ILI_LEGAL_ADDRESS?.trim() && process.env.ILI_LEGAL_REGISTRATION?.trim())) checks.push('Commercial activation requires reviewed legal data and applicable registration.');
 const seenTitles=new Set(), seenDescriptions=new Set(), pages=new Set(), indexed=new Set(), refs=[];
 const assert=(condition,message)=>{if(!condition)checks.push(message);};
 async function walk(dir){
@@ -31,7 +33,7 @@ async function walk(dir){
       const mainContent=$('main').clone();
       // The authorized fiscal identifier is intentionally disclosed in the legal notice only.
       const idFields=mainContent.find('[data-legal-nif]');
-      if(route==='/legal/aviso-legal'){assert(idFields.length===1,route+' missing/repeated fiscal identifier');idFields.remove();}
+      if(route==='/legal/aviso-legal'&&commercialEnabled){assert(idFields.length===1,route+' missing/repeated fiscal identifier');idFields.remove();}
       else assert(idFields.length===0,route+' fiscal identifier outside legal notice');
       assert(!/\b(?:[XYZ]\d{7}|\d{8})[A-Z]\b/i.test(mainContent.text()),route+' contains an unexpected personal ID pattern');
       $('script[type="application/ld+json"]').each((_,e)=>{try{JSON.parse($(e).html());}catch{assert(false,route+' invalid JSON-LD');}});
@@ -39,7 +41,12 @@ async function walk(dir){
       $('a[href]').each((_,e)=>{const href=e.attribs.href;if(href.startsWith('/')&&!href.startsWith('//'))refs.push([route,href]);if(href.startsWith('https://wa.me/'))assert(/^https:\/\/wa\.me\/34\d{9}\?/.test(href),route+' malformed Spanish WhatsApp URL');});
       if(process.env.VERCEL_ENV!=='preview'&&!route.startsWith('/legal/')&&route!=='/404')assert(!noindex,route+' inadvertently noindex');
       if(route.startsWith('/legal/')||route==='/404')assert(noindex,route+' should not be indexed');
-      if(process.env.VERCEL_ENV==='production'&&route.startsWith('/legal/'))assert(!$('main').text().includes('Versión para revisión:'),route+' legal validation still pending');
+      if(!commercialEnabled) {
+        assert(!$('a[href^="https://wa.me/"],a[href^="tel:"]').length,route+' commercial contact link in informational mode');
+        assert(!/35\s?€|130\s?€/.test(mainContent.text()),route+' commercial price visible');
+        assert(!$('script[type="application/ld+json"]').text().includes('"@type":"Offer"'),route+' commercial offer in schema');
+      }
+      if(commercialEnabled&&process.env.VERCEL_ENV==='production'&&route.startsWith('/legal/'))assert(!$('main').text().includes('Versión para revisión:'),route+' legal validation still pending');
     }
   }
 }

@@ -4,6 +4,7 @@ const nif = process.env.ILI_LEGAL_NIF?.trim() || '';
 const address = process.env.ILI_LEGAL_ADDRESS?.trim() || '';
 const registration = process.env.ILI_LEGAL_REGISTRATION?.trim() || '';
 const reviewed = process.env.ILI_LEGAL_REVIEWED === 'true' && Boolean(nif && address);
+export const commercialEnabled = process.env.ILI_COMMERCIAL_ENABLED === 'true' && Boolean(reviewed && registration);
 export const legal = {
   name: 'Iliana Nicolón Fiol',
   nif,

@@ -268,3 +268,6 @@ ul,ol { padding-left: 1.35rem; }
   .magazine-card img {max-height:430px;}
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after {scroll-behavior:auto !important;transition:none !important;animation:none !important;} }
+
+/* Publication status for the informational phase. */
+.availability-note { color: #66544a; background: #f0e5d8; border-left: 3px solid #a68b73; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 1rem; font-size: 0.94rem; line-height: 1.6; }

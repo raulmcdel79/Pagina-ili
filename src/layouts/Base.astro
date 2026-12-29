@@ -3,7 +3,7 @@ import '../styles/global.css';
 import '@fontsource-variable/lora';
 import '@fontsource-variable/playfair-display';
 import Photo from '../components/Photo.astro';
-import { site, brand, organization, person, social, formattedPhone, phone, email, wa, mail } from '../data/site';
+import { site, brand, organization, person, social, formattedPhone, phone, email, wa, mail, commercialEnabled } from '../data/site';
 import { services } from '../data/services';
 interface Props {
   title: string; description: string; path: string; image?: string; noindex?: boolean;
@@ -69,11 +69,11 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <div class="wrap footer-grid">
       <div class="footer-intro">
         <a class="brand footer-brand" href="/"><Photo file="logo.png" alt="" sizes="72px" /><span><strong>Iliana Nicolón</strong><small>A.T.A.D. · Valencia</small></span></a>
-        <p>Cuidados personalizados y acompañamiento para familias que comparten su vida con animales.</p>
+        <p>{commercialEnabled ? 'Cuidados personalizados y acompañamiento para familias que comparten su vida con animales.' : 'Un proyecto de bienestar animal, cuidado consciente y vínculo humano-animal.'}</p>
         <div class="social-links">{social.map(s => <a href={s.href} rel="noopener noreferrer">{s.label}</a>)}</div>
       </div>
       <div><h2>Servicios</h2><ul>{services.map(s => <li><a href={'/servicios/' + s.slug}>{s.name}</a></li>)}<li><a href="/duelo-animal">Duelo animal</a></li></ul></div>
-      <div><h2>Conóceme</h2><ul><li><a href="/sobre-ili">Sobre Ili</a></li><li><a href="/opiniones">Opiniones</a></li><li><a href="/revista">Revista T.E.O.</a></li><li><a href="/contacto">Contacto</a></li></ul><h2 class="footer-second">Contacta</h2><ul><li><a href={'tel:' + phone}>{formattedPhone}</a></li><li><a href={mail()}>{email}</a></li><li><a href={wa()}>WhatsApp</a></li></ul></div>
+      <div><h2>Conóceme</h2><ul><li><a href="/sobre-ili">Sobre Ili</a></li><li><a href="/opiniones">Opiniones</a></li><li><a href="/revista">Revista T.E.O.</a></li><li><a href="/contacto">Contacto</a></li></ul><h2 class="footer-second">Contacto</h2><ul>{commercialEnabled && <><li><a href={'tel:' + phone}>{formattedPhone}</a></li><li><a href={wa()}>WhatsApp</a></li></>}<li><a href={mail()}>{email}</a></li></ul></div>
     </div>
     <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Iliana Nicolón Fiol</span><nav aria-label="Información legal"><a href="/legal/aviso-legal">Aviso legal</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/cookies">Cookies</a></nav></div>
   </footer>

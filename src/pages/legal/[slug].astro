@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { email, mail, formattedPhone, phone } from '../../data/site';
-import { legal } from '../../data/legal';
+import { legal, commercialEnabled } from '../../data/legal';
 export function getStaticPaths() { return [
   { params:{slug:'aviso-legal'},props:{title:'Aviso legal'} },
   { params:{slug:'privacidad'},props:{title:'Política de privacidad'} },
@@ -14,20 +14,20 @@ const path = '/legal/' + slug;
 <Base title={title+' | Ili'} description={'Información sobre '+title.toLowerCase()+' del sitio web de Ili.'} path={path} noindex breadcrumbs={[{name:title,path}]}>
   <article class="wrap narrow legal-page section">
     <h1>{title}</h1>
-    {!legal.reviewed && <p><strong>Versión para revisión:</strong> pendiente de validación final de la titular antes de su publicación definitiva.</p>}
+    {commercialEnabled && !legal.reviewed && <p><strong>Versión para revisión:</strong> pendiente de validación final de la titular antes de su publicación definitiva.</p>}
     {slug==='aviso-legal' ? <>
       <h2>Identificación de la titular</h2>
-      <p>En cumplimiento del artículo 10 de la Ley 34/2002, la titular de este sitio web y de la actividad profesional A.T.A.D. es <strong>{legal.name}</strong>.</p>
+      <p>La responsable de este sitio web y del proyecto divulgativo A.T.A.D. y T.E.O. es <strong>{legal.name}</strong>.</p>
       <dl class="contact-list">
-        <dt>NIF</dt><dd data-legal-nif>{legal.nif || 'Dato pendiente de configuración.'}</dd>
-        <dt>Domicilio profesional</dt><dd>{legal.address || 'Pendiente de confirmar por la titular.'}</dd>
+        {commercialEnabled && <><dt>NIF</dt><dd data-legal-nif>{legal.nif}</dd><dt>Domicilio profesional</dt><dd>{legal.address}</dd></>}
         <dt>Correo electrónico</dt><dd><a href={mail()}>{email}</a></dd>
-        <dt>Teléfono</dt><dd><a href={'tel:'+phone}>{formattedPhone}</a></dd>
-        {legal.registration && <><dt>Registro o autorización de actividad</dt><dd>{legal.registration}</dd></>}
+        {commercialEnabled && <><dt>Teléfono</dt><dd><a href={'tel:'+phone}>{formattedPhone}</a></dd></>}
+        {commercialEnabled && legal.registration && <><dt>Registro o autorización de actividad</dt><dd>{legal.registration}</dd></>}
       </dl>
-      <h2>Servicios y reservas</h2>
+      <h2>Información sobre las propuestas del proyecto</h2>
+      {commercialEnabled ? <>
       <p>Este sitio presenta los servicios de cuidado de animales y acompañamiento en duelo de Ili. Las consultas no constituyen una reserva. Antes de contratar se acuerdan directamente la disponibilidad, las características del servicio, sus condiciones y el precio final. El acompañamiento emocional no sustituye la atención sanitaria, psicológica o veterinaria.</p>
-      <p>Los precios publicados son importes finales, con los impuestos aplicables incluidos cuando corresponda. En los servicios cuyo precio depende de las fechas o necesidades específicas, se comunica antes de confirmar la reserva.</p>
+      <p>Los precios publicados son importes finales, con los impuestos aplicables incluidos cuando corresponda. En los servicios cuyo precio depende de las fechas o necesidades específicas, se comunica antes de confirmar la reserva.</p></> : <p>Este sitio presenta contenidos divulgativos y las distintas propuestas de cuidado y acompañamiento del proyecto. Actualmente no permite contratar, reservar ni realizar pagos por servicios. La información no constituye una oferta comercial disponible ni sustituye la valoración de un profesional sanitario o veterinario.</p>}
       <h2>Uso del sitio y contenidos</h2>
       <p>La información de esta web tiene carácter informativo. Las fotografías, ilustraciones, textos, marca y recursos se rigen por los derechos de sus titulares y las autorizaciones correspondientes. No se permite su explotación sin la autorización que proceda.</p>
       <h2>Enlaces externos</h2>
@@ -36,22 +36,21 @@ const path = '/legal/' + slug;
       <p>Se aplica la normativa española y europea que corresponda. Esta información no limita los derechos que la legislación reconoce a las personas consumidoras.</p>
     </> : slug==='privacidad' ? <>
       <h2>Responsable del tratamiento</h2>
-      <p>{legal.name} · A.T.A.D. · {legal.address || 'Domicilio profesional pendiente de confirmación'}. Contacto: <a href={mail()}>{email}</a>. Puedes consultar también el <a href="/legal/aviso-legal">aviso legal</a>.</p>
+      <p>{legal.name} · A.T.A.D. y T.E.O.{commercialEnabled ? ' · ' + legal.address : ''}. Contacto: <a href={mail()}>{email}</a>. Puedes consultar también el <a href="/legal/aviso-legal">aviso legal</a>.</p>
       <h2>Qué datos tratamos y para qué</h2>
-      <p>Al escribir por correo o WhatsApp, puedes facilitar tu nombre, datos de contacto y la información necesaria para atender la consulta, organizar reservas o prestar el servicio acordado. La web no incorpora formularios que envíen datos automáticamente ni sistemas de perfiles de usuarios.</p>
+      <p>Al escribir por correo {commercialEnabled && 'o WhatsApp'}, puedes facilitar tu nombre, datos de contacto y la información necesaria para responder a tu consulta{commercialEnabled && ', organizar reservas o prestar el servicio acordado'}. La web no incorpora formularios que envíen datos automáticamente ni sistemas de perfiles de usuarios.</p>
       <p>Te pedimos que compartas solo la información necesaria. Para pedir información sobre duelo animal no es preciso enviar detalles íntimos o datos de salud en el primer mensaje. No solicitamos datos de menores ni información sanitaria personal a través de esta web.</p>
       <h2>Base jurídica</h2>
       <ul>
-        <li>Consultas y prestación del servicio: medidas precontractuales solicitadas por la persona interesada y, cuando se contrate, ejecución del acuerdo.</li>
-        <li>Facturación u otras obligaciones legalmente exigibles: cumplimiento de la normativa aplicable.</li>
+        {commercialEnabled ? <><li>Consultas y prestación del servicio: medidas precontractuales solicitadas por la persona interesada y, cuando se contrate, ejecución del acuerdo.</li><li>Facturación u otras obligaciones legalmente exigibles: cumplimiento de la normativa aplicable.</li></> : <li>Respuesta a consultas editoriales: interés legítimo en responder a los mensajes recibidos.</li>}
         <li>Envío de novedades, si se solicita: consentimiento, que se podrá retirar en cualquier momento.</li>
         <li>Funcionamiento y seguridad del sitio: tratamiento técnico necesario para prestar el servicio y protegerlo de usos abusivos, en los términos que correspondan.</li>
       </ul>
-      <p>Facilitar los datos es voluntario, aunque sin la información de contacto y los datos necesarios para organizar el servicio puede que no sea posible responder o confirmar una reserva.</p>
+      <p>Facilitar los datos es voluntario, aunque sin información de contacto puede que no sea posible responder a tu consulta.</p>
       <h2>Conservación</h2>
-      <p>La información de una consulta se conservará durante el tiempo necesario para responderla y gestionar las gestiones vinculadas. Cuando se contrate un servicio, se mantendrá durante la relación y posteriormente durante los plazos exigidos por obligaciones legales o necesarios para atender responsabilidades. Las solicitudes de novedades podrán mantenerse mientras subsista el consentimiento. Los datos se eliminarán o bloquearán cuando dejen de ser necesarios, según proceda.</p>
+      <p>La información de una consulta se conservará durante el tiempo necesario para responderla y gestionar las gestiones vinculadas. {commercialEnabled && 'Cuando se contrate un servicio, se mantendrá durante la relación y posteriormente durante los plazos exigidos por obligaciones legales o necesarios para atender responsabilidades.'} Las solicitudes de novedades podrán mantenerse mientras subsista el consentimiento. Los datos se eliminarán o bloquearán cuando dejen de ser necesarios, según proceda.</p>
       <h2>Proveedores y destinatarios</h2>
-      <p>Las comunicaciones se gestionan por WhatsApp y correo electrónico. El alojamiento técnico del sitio se realiza mediante Vercel, que puede tratar información de conexión, como la dirección IP, para servir y proteger la web. Cuando corresponda, los proveedores de servicios tecnológicos acceden a los datos necesarios para prestar sus servicios; también podrán comunicarse a autoridades cuando exista una obligación legal.</p>
+      <p>Las comunicaciones editoriales se gestionan por correo electrónico{commercialEnabled && ' y las consultas de servicios también por WhatsApp'}. El alojamiento técnico del sitio se realiza mediante Vercel, que puede tratar información de conexión, como la dirección IP, para servir y proteger la web. Cuando corresponda, los proveedores de servicios tecnológicos acceden a los datos necesarios para prestar sus servicios; también podrán comunicarse a autoridades cuando exista una obligación legal.</p>
       <p>Al utilizar servicios externos se aplican asimismo sus políticas. Estos proveedores pueden tratar datos fuera del Espacio Económico Europeo; las transferencias, si proceden, deben estar amparadas por las garantías exigidas por el RGPD. Puedes consultar la <a href="https://vercel.com/legal/dpa" rel="noopener noreferrer">información contractual de Vercel</a> y pedir información sobre las garantías aplicables por correo electrónico.</p>
       <h2>Tus derechos</h2>
       <p>Puedes solicitar acceso, rectificación, supresión, limitación del tratamiento, oposición y portabilidad cuando corresponda, así como retirar el consentimiento sin afectar al tratamiento anterior. Para ello, escribe a <a href={mail('Ejercicio de derechos de protección de datos')}>{email}</a>, indicando el derecho que deseas ejercer. Si consideras que se han vulnerado tus derechos, puedes acudir a la <a href="https://www.aepd.es/" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>

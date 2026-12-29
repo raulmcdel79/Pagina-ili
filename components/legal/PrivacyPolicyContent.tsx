@@ -5,8 +5,8 @@ const PrivacyPolicyContent: React.FC = () => (
     <p>
       <strong>Responsable del tratamiento:</strong><br />
       Iliana Nicolón Fiol<br />
-      DNI: 26889913S<br />
-      Contacto: A través del formulario de esta web.
+      identificación omitida<br />
+      Contacto: A través del correo electrónico indicado en la página de contacto.
     </p>
     <p>
       De conformidad con lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo de 27 de abril de 2016 (RGPD), le informamos que los datos personales y dirección de correo electrónico, recabados del propio interesado o de fuentes públicas, serán tratados bajo la responsabilidad de Iliana Nicolón Fiol para el envío de comunicaciones sobre nuestros servicios y se conservarán mientras exista un interés mutuo para ello. Los datos no serán comunicados a terceros, salvo obligación legal.
@@ -32,7 +32,7 @@ const PrivacyPolicyContent: React.FC = () => (
       <li>Derecho a la portabilidad de los datos: a recibir los datos personales que le incumban, que nos haya facilitado, en un formato estructurado, de uso común y lectura mecánica.</li>
     </ul>
     <p>
-      Para ejercer estos derechos, puede dirigirse a nosotros a través del formulario de contacto de esta web.
+      Para ejercer estos derechos, puede dirigirse a nosotros a través del correo electrónico de la página de contacto.
     </p>
   </div>
 );
