@@ -4,18 +4,10 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [
-    {"source": "/servicios/cuidados-especiales-mascotas-valencia", "destination": "/servicios/cuidados-especiales-animales-valencia", "permanent": true},
-    {"source": "/revista/elegir-cuidadora-mascotas", "destination": "/revista/elegir-cuidadora-animales", "permanent": true}
-  ],
   "headers": [
     {
       "source": "/(.*)",
-      "redirects": [
-    {"source": "/servicios/cuidados-especiales-mascotas-valencia", "destination": "/servicios/cuidados-especiales-animales-valencia", "permanent": true},
-    {"source": "/revista/elegir-cuidadora-mascotas", "destination": "/revista/elegir-cuidadora-animales", "permanent": true}
-  ],
-  "headers": [
+      "headers": [
         {"key":"Content-Security-Policy","value":"default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';"},
         {"key":"Strict-Transport-Security","value":"max-age=63072000; includeSubDomains; preload"},
         {"key":"X-Frame-Options","value":"DENY"},

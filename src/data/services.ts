@@ -66,7 +66,7 @@ export const services: Service[] = [
     ]
   },
   {
-    slug: 'cuidados-especiales-animales-valencia', name: 'Cuidados especiales',
+    slug: 'cuidados-especiales-mascotas-valencia', name: 'Cuidados especiales',
     title: 'Cuidados especiales de animales de compañía en Valencia',
     description: 'Cuidados personalizados para animales mayores o con necesidades específicas en Valencia. Apoyo según las pautas de su veterinario.',
     intro: 'Hay animales que requieren más paciencia, una rutina especial o ayuda adicional en sus cuidados cotidianos. Ofrezco atención individualizada y comunicación con su familia.',
