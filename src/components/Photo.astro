@@ -1,0 +1,10 @@
+---
+import manifest from '../data/images.generated.json';
+type Variant = { src: string; width: number; height: number };
+interface Props { file: string; alt: string; class?: string; eager?: boolean; sizes?: string; }
+const { file, alt, class: className, eager = false, sizes = '(max-width: 700px) 100vw, 50vw' } = Astro.props;
+const image = (manifest as Record<string, { variants: Variant[] }>)[file];
+if (!image) throw new Error('Missing source image: ' + file);
+const medium = image.variants.find(v => v.width >= 720) ?? image.variants.at(-1)!;
+---
+<img src={medium.src} srcset={image.variants.map(v => v.src + ' ' + v.width + 'w').join(', ')} sizes={sizes} width={medium.width} height={medium.height} alt={alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding={eager ? 'sync' : 'async'} class={className} />

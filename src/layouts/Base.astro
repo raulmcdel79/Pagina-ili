@@ -1,0 +1,81 @@
+---
+import '../styles/global.css';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/playfair-display';
+import Photo from '../components/Photo.astro';
+import { site, brand, organization, person, social, formattedPhone, phone, email, wa, mail, commercialEnabled } from '../data/site';
+import { services } from '../data/services';
+interface Props {
+  title: string; description: string; path: string; image?: string; noindex?: boolean;
+  type?: 'website' | 'article'; schema?: object[]; breadcrumbs?: { name: string; path: string }[];
+}
+const { title, description, path, image = 'foto-portada.png', noindex = false, type = 'website', schema = [], breadcrumbs = [] } = Astro.props;
+const canonical = site + path;
+const robotsNoindex = noindex || process.env.VERCEL_ENV === 'preview';
+const imageUrl = site + '/imagenes/' + encodeURIComponent(image);
+const nav = [{ href: '/servicios', label: 'Servicios' }, { href: '/duelo-animal', label: 'Duelo animal' }, { href: '/sobre-ili', label: 'Sobre mí' }, { href: '/opiniones', label: 'Opiniones' }, { href: '/revista', label: 'Revista T.E.O.' }];
+const active = (href: string) => path === href || path.startsWith(href + '/');
+const graph = [organization, person, { '@type': 'WebSite', '@id': site + '/#web', url: site + '/', name: brand, inLanguage: 'es-ES', publisher: { '@id': organization['@id'] } }, ...schema];
+if (breadcrumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ name: 'Inicio', path: '/' }, ...breadcrumbs].map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: site + b.path })) } as any);
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={robotsNoindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+  <meta name="theme-color" content="#f6eee6" />
+  <link rel="icon" href="/imagenes/favicon.ico" sizes="any" />
+  <meta property="og:type" content={type} />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content={brand} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={imageUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imageUrl} />
+  <script type="application/ld+json" set:html={jsonLd} />
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Ili · Inicio">
+        <Photo file="logo.png" alt="" sizes="56px" />
+        <span><strong>Iliana Nicolón</strong><small>Asistencia a tutores de animales</small></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        {nav.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+      <a class="btn btn-small header-contact" href="/contacto">Contacto</a>
+      <details class="mobile-nav">
+        <summary aria-label="Abrir menú"><span>Menú</span><span class="hamburger" aria-hidden="true"><i></i><i></i></span></summary>
+        <nav aria-label="Navegación móvil"><a href="/">Inicio</a>{nav.map(item => <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>{item.label}</a>)}<a href="/contacto">Contacto</a></nav>
+      </details>
+    </div>
+  </header>
+  <main id="contenido">
+    {breadcrumbs.length > 0 && <nav class="wrap crumbs" aria-label="Ruta de navegación"><ol><li><a href="/">Inicio</a></li>{breadcrumbs.map((b, i) => <li>{i === breadcrumbs.length - 1 ? <span aria-current="page">{b.name}</span> : <a href={b.path}>{b.name}</a>}</li>)}</ol></nav>}
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-intro">
+        <a class="brand footer-brand" href="/"><Photo file="logo.png" alt="" sizes="72px" /><span><strong>Iliana Nicolón</strong><small>A.T.A.D. · Valencia</small></span></a>
+        <p>{commercialEnabled ? 'Cuidados personalizados y acompañamiento para familias que comparten su vida con animales.' : 'Un proyecto de bienestar animal, cuidado consciente y vínculo humano-animal.'}</p>
+        <div class="social-links">{social.map(s => <a href={s.href} rel="noopener noreferrer">{s.label}</a>)}</div>
+      </div>
+      <div><h2>Servicios</h2><ul>{services.map(s => <li><a href={'/servicios/' + s.slug}>{s.name}</a></li>)}<li><a href="/duelo-animal">Duelo animal</a></li></ul></div>
+      <div><h2>Conóceme</h2><ul><li><a href="/sobre-ili">Sobre Ili</a></li><li><a href="/opiniones">Opiniones</a></li><li><a href="/revista">Revista T.E.O.</a></li><li><a href="/contacto">Contacto</a></li></ul><h2 class="footer-second">Contacto</h2><ul>{commercialEnabled && <><li><a href={'tel:' + phone}>{formattedPhone}</a></li><li><a href={wa()}>WhatsApp</a></li></>}<li><a href={mail()}>{email}</a></li></ul></div>
+    </div>
+    <div class="wrap footer-bottom"><span>© {new Date().getFullYear()} Iliana Nicolón Fiol</span><nav aria-label="Información legal"><a href="/legal/aviso-legal">Aviso legal</a><a href="/legal/privacidad">Privacidad</a><a href="/legal/cookies">Cookies</a></nav></div>
+  </footer>
+</body>
+</html>

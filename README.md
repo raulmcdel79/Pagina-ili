@@ -1,31 +1,29 @@
-# Redeploy: Forzar actualización en Vercel (30/09/2025)
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Ili · Asistencia a tutores de animales domésticos
 
-# Run and deploy your AI Studio app
+Sitio público multipágina de Ili. Generado en HTML estático con Astro para Vercel. No utiliza un router SPA ni necesita JavaScript para navegar, leer contenidos o abrir preguntas frecuentes.
 
-This contains everything you need to run your app locally.
+## Desarrollo
+- Node.js ≥ 22.12; npm 9.6.5 o superior.
+- `npm ci`
+- `npm run dev` genera variantes WebP y abre el servidor local.
+- `npm run build` genera las páginas en `dist/` y ejecuta verificaciones SEO.
+- `npm run preview` sirve el resultado de la compilación.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1A4cHbCzcWqOKnAzZYiG53Gn_dAsTOhUq
+## Dónde editar
+- `src/data/services.ts`: servicios, necesidades, contenidos y FAQ.
+- `src/data/editorial.ts`: testimonios, revista y artículos.
+- `src/data/site.ts` y `constants/contact.ts`: identidad, contacto y enlaces reales.
+- `src/pages/`: rutas HTML de la web. Los enlaces no dependen de JavaScript.
+- `src/layouts/Base.astro`: cabecera, pie y metadatos por página.
+- `src/styles/global.css`: diseño, paleta y adaptación móvil.
+- `public/imagenes/`: originales; no se modifican. Las variantes `public/opt/` se generan durante el build.
+- Los componentes React de la antigua SPA que siguen en la raíz son históricos y no se montan en producción. Las páginas legales de la fase informativa no muestran identificadores fiscales ni domicilio. Los diplomas ya publicados se conservan.
 
-## Run Locally
+## Publicación
+La fase informativa es el modo predeterminado: mantiene las páginas de las propuestas, la revista, los artículos y la información de contacto editorial. No muestra precios, enlaces de reserva por WhatsApp ni datos fiscales.
 
-**Prerequisites:**  Node.js
+La activación comercial requiere completar y revisar previamente la situación fiscal y administrativa, y configurar en el entorno privado de producción `ILI_COMMERCIAL_ENABLED=true`, `ILI_LEGAL_REVIEWED=true`, `ILI_LEGAL_NIF`, `ILI_LEGAL_ADDRESS` e `ILI_LEGAL_REGISTRATION`. Los datos fiscales de configuración no se incorporan al repositorio público. La compilación impide una activación incompleta. Revisar también los textos legales antes del cambio.
 
+Mantener la rama de producción `main` hasta revisar la propuesta y su Preview en Vercel. La configuración de Vercel genera `dist` con URLs limpias, sin fallback SPA. No requiere claves de Gemini, API, ni servicios de Google.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-
-### Toggle Testimonials (Reviews)
-
-By default, testimonials are hidden. To show them, set the env var:
-
-```
-VITE_SHOW_TESTIMONIALS=true
-```
-
-On Vercel, add it in Project Settings > Environment Variables.
+Antes del merge, consultar [plan de migración SEO](docs/seo-migracion.md). Las páginas no legales están incluidas en el sitemap de producción; las páginas legales y el error 404 son noindex. En un build con VERCEL_ENV=preview todas las páginas llevan noindex.

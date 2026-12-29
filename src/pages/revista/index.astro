@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { magazines, articles } from '../../data/editorial';
+import { mail } from '../../data/site';
+---
+<Base title="Revista T.E.O. | Bienestar animal y recursos para familias" description="Revista T.E.O. de Ili: Transforma, Educa y Orienta. Lee sus ediciones y artículos sobre cuidados, convivencia y vínculo humano-animal." path="/revista" image="revista-1.png" breadcrumbs={[{name:'Revista T.E.O.',path:'/revista'}]}>
+  <section class="wrap page-intro"><p class="eyebrow">Transforma · Educa · Orienta</p><h1>Revista T.E.O.</h1><p class="lead">Un espacio para conocer mejor a nuestros compañeros animales, compartir experiencias y aprender sobre el vínculo que nos une.</p></section>
+  <section class="section wrap compact"><h2>Las ediciones de T.E.O.</h2><div class="magazine-grid">{magazines.map(issue => <article class="magazine-card"><a href={issue.link} target="_blank" rel="noopener noreferrer"><Photo file={issue.image} alt={'Portada de la revista T.E.O., '+issue.name} sizes="(max-width:680px) 80vw, 33vw"/><h3>{issue.name}</h3><span class="text-link">Leer revista</span></a></article>)}</div></section>
+  <section class="section reviews-section"><div class="wrap"><h2>Artículos y recursos</h2><div class="article-grid">{articles.map(article => <article class="article-card"><a href={'/revista/'+article.slug}><Photo file={article.image} alt={article.alt} sizes="(max-width:680px) 100vw, 33vw"/><h3>{article.title}</h3></a><p>{article.description}</p></article>)}</div></div></section>
+  <section class="section wrap"><div class="soft-box"><h2>¿Quieres recibir novedades de T.E.O.?</h2><p>Puedes escribir a Ili para solicitar información sobre futuras ediciones.</p><a href={mail('Deseo recibir novedades de T.E.O.','Hola Ili, me gustaría recibir información sobre las futuras ediciones de la revista T.E.O.')} class="btn">Solicitar novedades</a></div></section>
+</Base>

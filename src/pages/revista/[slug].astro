@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { articles } from '../../data/editorial';
+import { site, organization } from '../../data/site';
+export function getStaticPaths(){ return articles.map(article => ({ params:{slug:article.slug},props:{article} })); }
+const {article}=Astro.props;
+const path='/revista/'+article.slug;
+---
+<Base title={article.title+' | Revista T.E.O.'} description={article.description} path={path} type="article" image={article.image} breadcrumbs={[{name:'Revista T.E.O.',path:'/revista'},{name:article.title,path}]} schema={[{'@type':'Article','@id':site+path+'#articulo',headline:article.title,description:article.description,image:site+'/imagenes/'+article.image,publisher:{'@id':organization['@id']},mainEntityOfPage:site+path,inLanguage:'es-ES'}]}>
+  <article class="wrap article-detail"><header><p class="eyebrow">Revista T.E.O. · Recursos</p><h1>{article.title}</h1><p class="lead">{article.intro}</p></header><Photo file={article.image} alt={article.alt} class="article-hero" eager sizes="(max-width:760px) 95vw, 780px"/><div class="article-prose">{article.sections.map(section => <section><h2>{section.title}</h2><p>{section.text}</p></section>)}<aside class="soft-box"><h2>¿Necesitas ayuda con tu compañero?</h2><a href={article.related} class="btn">{article.relatedLabel}</a></aside></div></article>
+</Base>

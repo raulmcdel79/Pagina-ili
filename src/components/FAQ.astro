@@ -1,0 +1,12 @@
+---
+import type { Faq } from '../data/services';
+const { items, title = 'Preguntas frecuentes' } = Astro.props as { items: Faq[]; title?: string };
+---
+<section class="faq section" aria-label={title}>
+  <div class="wrap narrow">
+    <h2>{title}</h2>
+    <div class="faq-list">
+      {items.map(item => <details><summary>{item.question}</summary><p>{item.answer}</p></details>)}
+    </div>
+  </div>
+</section>

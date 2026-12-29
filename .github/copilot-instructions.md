@@ -1,54 +1,14 @@
-# Instrucciones Copilot para A.T.A.D. – Asistente de Tutores de Animales Domésticos
+# Ili · Guía de mantenimiento de la web multipágina
 
-## Resumen del Proyecto
-- **Tipo:** SPA moderna en React (TypeScript), construida con Vite y desplegada en Vercel.
-- **Propósito:** Sitio web de servicios para el cuidado de mascotas, con UI dinámica, blog, modales legales y elementos interactivos.
-- **Archivos clave:** `App.tsx` (ruteo/layout), `components/` (UI), `hooks/` (custom hooks), `blog/` (posts markdown), `analytics.js` (ID Google Analytics), `vite.config.ts` (configuración Vite).
-
-## Arquitectura y Patrones
-- **Ruteo:** Usa `react-router-dom` v7. Todas las rutas están en `App.tsx`.
-- **Estructura de Componentes:** Toda la UI está en `components/`. El contenido legal está en `components/legal/`. Cada sección (servicios, testimonios, blog, etc.) es un componente separado.
-- **Custom Hooks:** Usa `useInView` para animaciones por scroll y `useDocumentMeta` para meta tags dinámicos.
-- **Estado:** Solo estado local; no hay gestión global de estado.
-- **Estilos:** Tailwind CSS vía CDN en `index.html`. Colores y fuentes personalizados en el bloque de configuración de Tailwind.
-- **Variables de entorno:** Usa `.env.local` para desarrollo local. Ejemplo: `GEMINI_API_KEY`, `VITE_SHOW_TESTIMONIALS`.
-- **Feature Flags:** La sección de testimonios se activa con la variable `VITE_SHOW_TESTIMONIALS`.
-- **Modales legales:** Se abren por estado en `App.tsx`, contenido en `components/legal/`.
-- **Blog:** Los posts están hardcodeados en `components/BlogPost.tsx` y `components/BlogList.tsx`, con un ejemplo markdown en `blog/`.
-
-## Flujos de Trabajo para Desarrolladores
-- **Instalar dependencias:** `npm install`
-- **Servidor de desarrollo:** `npm run dev`
-- **Build:** `npm run build`
-- **Preview del build:** `npm run preview`
-- **Deploy:** `npm run deploy` (usa `gh-pages`)
-- **Vercel:** Configurado para Vercel (`vercel.json`, `.vercel/`).
-- **Variables de entorno:** Configura `GEMINI_API_KEY` en `.env.local` antes de correr localmente.
-
-## Convenciones del Proyecto
-- **Nombres de componentes:** PascalCase para componentes React. Contenido legal en `components/legal/`.
-- **Props:** Prefiere tipos/interfaces explícitos.
-- **Animaciones:** Usa `useInView` para efectos fade/slide-in por scroll.
-- **Formularios:** Usa Formspree para formularios de contacto/newsletter.
-- **Imágenes:** Todas en `public/imagenes/`.
-- **Sin Redux ni Context:** Todo el estado es local o por props.
-- **Sin código server-side:** SPA puro; todos los datos son estáticos o de APIs del cliente.
-
-## Integraciones
-- **Google Analytics:** Define `GOOGLE_ANALYTICS_ID` en `analytics.js` y en el entorno. Se carga condicionalmente vía `CookieConsent`.
-- **Formspree:** Formularios de contacto/newsletter hacen POST a Formspree.
-- **Vercel:** Para deploy, reescribe todas las rutas a `/` (SPA fallback).
-
-## Ejemplos
-- **Agregar una sección:** Crea un componente en `components/`, impórtalo y agrégalo en `App.tsx`.
-- **Agregar un post al blog:** Añade al objeto `posts` en `components/BlogPost.tsx` y `components/BlogList.tsx`, o como archivo markdown en `blog/`.
-- **Agregar una página legal:** Crea un componente en `components/legal/` y actualiza la lógica de modales en `App.tsx`.
-
-## Precauciones
-- **No agregues código server-side.**
-- **No uses librerías de estado global.**
-- **No cambies la config de Tailwind en `package.json`; está en `index.html`.**
-- **No subas `.vercel/` ni archivos `.env.*`.**
-
----
-Para más detalles, revisa `README.md` y `App.tsx` para patrones de ruteo/layout.
+- Framework principal: Astro en modo estático; Vercel sirve el HTML generado en dist.
+- Utilizar src/pages para rutas reales; no restablecer el antiguo router SPA ni una reescritura universal.
+- Las páginas relevantes tienen title, descripción, H1 y canonical propios. Base.astro centraliza los metadatos y datos estructurados.
+- No añadir nombres, direcciones, reseñas, tarifas, horarios, experiencia cuantitativa, servicios o ubicaciones no verificados.
+- Mantener la identidad, las fotos originales y el contacto centralizado en constants/contact.ts y src/data/site.ts.
+- No introducir scripts de analítica ni cookies opcionales sin consentimiento y revisión de privacidad.
+- No publicar datos de ejemplo en JSON-LD. El marcado Organization y Service evita inventar una sede física y no promete resultados enriquecidos.
+- Nuevas rutas indexables: actualizar src/pages/sitemap.xml.ts y las pruebas (o derivar las rutas de los módulos de datos). Las páginas legales y 404 permanecen fuera del sitemap.
+- Enlaces internos con rutas absolutas desde raíz, sin fragmentos como sustituto de páginas.
+- Conservar los assets originales en public/imagenes; el script optimize-images genera variantes optimizadas.
+- Respetar accesibilidad: encabezados, alt, foco visible, navegación sin JS, contraste y preferencias de movimiento.
+- Ejecutar npm ci y npm run build antes de proponer cambios. No hacer merge a main sin aprobación.

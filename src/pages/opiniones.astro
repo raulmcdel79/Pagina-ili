@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Review from '../components/Review.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import { testimonials } from '../data/editorial';
+---
+<Base title="Opiniones de familias | Ili Asistente de animales" description="Lee las experiencias de familias que han confiado a Iliana el cuidado de sus compañeros y el acompañamiento en duelo animal." path="/opiniones" breadcrumbs={[{name:'Opiniones',path:'/opiniones'}]}>
+  <section class="wrap page-intro"><p class="eyebrow">Experiencias compartidas</p><h1>La confianza que construimos juntos.</h1><p class="lead">Historias de algunas de las familias que han compartido su camino conmigo, tanto en el cuidado cotidiano como en el acompañamiento en duelo animal.</p></section>
+  <section class="section wrap compact"><div class="review-grid two">{testimonials.map(review => <Review review={review} />)}</div></section>
+  <ContactCTA />
+</Base>

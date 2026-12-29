@@ -4,7 +4,7 @@ const LegalNoticeContent: React.FC = () => (
   <div className="space-y-4 text-sm text-brand-light/80 leading-relaxed">
     <h3 className="font-bold text-brand-light">1. Datos Identificativos</h3>
     <p>
-      En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: la persona titular de este dominio web es Iliana Nicolón Fiol, con DNI 26889913S. El contacto puede establecerse a través del formulario disponible en el sitio web.
+      En cumplimiento con el deber de información recogido en artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y del Comercio Electrónico, a continuación se reflejan los siguientes datos: la persona titular de este dominio web es Iliana Nicolón Fiol, con identificación omitida. El contacto puede establecerse a través del correo electrónico indicado en la página de contacto.
     </p>
     <h3 className="font-bold text-brand-light pt-2">2. Usuarios</h3>
     <p>

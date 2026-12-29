@@ -1,0 +1,7 @@
+---
+import { wa, mail, commercialEnabled } from '../data/site';
+const { title = '¿Hablamos de tu compañero?', text = 'Cuéntame qué necesita y cuándo. Juntos valoraremos la mejor forma de cuidarlo.', message = undefined } = Astro.props;
+---
+{commercialEnabled ? <section class="contact-band section" id="contacto">
+  <div class="wrap contact-inner"><div><h2>{title}</h2><p>{text}</p></div><div class="actions"><a class="btn btn-light" href={wa(message)}>Escríbeme por WhatsApp</a><a class="btn btn-ghost" href={mail()}>Enviar un correo</a></div></div>
+</section> : <section class="contact-band section" id="contacto"><div class="wrap contact-inner"><div><h2>Sigamos aprendiendo juntos.</h2><p>Descubrí artículos y recursos de bienestar animal en la revista T.E.O.</p></div><div class="actions"><a class="btn btn-light" href="/revista">Leer T.E.O.</a></div></div></section>}
