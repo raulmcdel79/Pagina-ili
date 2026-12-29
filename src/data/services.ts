@@ -66,8 +66,8 @@ export const services: Service[] = [
     ]
   },
   {
-    slug: 'cuidados-especiales-mascotas-valencia', name: 'Cuidados especiales',
-    title: 'Cuidados especiales de mascotas en Valencia',
+    slug: 'cuidados-especiales-animales-valencia', name: 'Cuidados especiales',
+    title: 'Cuidados especiales de animales de compañía en Valencia',
     description: 'Cuidados personalizados para animales mayores o con necesidades específicas en Valencia. Apoyo según las pautas de su veterinario.',
     intro: 'Hay animales que requieren más paciencia, una rutina especial o ayuda adicional en sus cuidados cotidianos. Ofrezco atención individualizada y comunicación con su familia.',
     photo: 'ilustracion-cuidados-especiales.webp', alt: 'Ilustración de una cuidadora acompañando a un perro mayor',
@@ -83,7 +83,7 @@ export const services: Service[] = [
   {
     slug: 'acompanamiento-veterinario-valencia', name: 'Visitas al veterinario',
     title: 'Acompañamiento a visitas veterinarias en Valencia',
-    description: 'Ayuda para organizar y acompañar a tu mascota en sus citas veterinarias en Valencia. Consulta fecha, clínica y necesidades.',
+    description: 'Ayuda para organizar y acompañar a tu compañero animal en sus citas veterinarias en Valencia. Consulta fecha, clínica y necesidades.',
     intro: 'A veces resulta complicado compaginar una revisión veterinaria con los horarios del día a día. Puedo ayudarte a organizar y acompañar a tu animal en las visitas previamente acordadas.',
     photo: 'ilustracion-veterinario.webp', alt: 'Ilustración de una cuidadora acompañando a un perro en una consulta veterinaria',
     suitable: 'Para familias que necesitan apoyo con una cita programada, revisión o gestión relacionada con su clínica veterinaria.',
