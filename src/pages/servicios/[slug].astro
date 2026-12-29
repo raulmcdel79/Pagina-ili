@@ -5,7 +5,7 @@ import FAQ from '../../components/FAQ.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { services, plannedSummaries, plannedApproaches } from '../../data/services';
-import { site, organization, wa, commercialEnabled, launchNote } from '../../data/site';
+import { site, organization, wa, commercialEnabled } from '../../data/site';
 export function getStaticPaths() { return services.map(service => ({ params: { slug: service.slug }, props: { service } })); }
 const { service } = Astro.props;
 const path = '/servicios/' + service.slug;
@@ -13,7 +13,7 @@ const message = 'Hola Ili, me gustaría consultar disponibilidad y condiciones p
 const schema = [{ '@type': 'Service', '@id': site + path + '#servicio', name: service.title, description: service.description, url: site + path, provider: { '@id': organization['@id'] }, areaServed: { '@type': 'City', name:'Valencia' }, image: site + '/imagenes/' + service.photo }];
 ---
 <Base title={service.title + ' | Ili'} description={commercialEnabled ? service.description : 'Propuesta del proyecto de Ili en Valencia: ' + plannedSummaries[service.slug]} path={path} image={service.photo} schema={commercialEnabled ? schema : []} breadcrumbs={[{name:'Servicios',path:'/servicios'},{name:service.name,path}]}>
-  <section class="wrap detail-hero"><div><p class="eyebrow">{commercialEnabled ? 'Cuidado personalizado · Valencia' : 'Propuesta del proyecto · Valencia'}</p><h1>{service.title}</h1><p class="lead">{commercialEnabled ? service.intro : plannedSummaries[service.slug]}</p>{commercialEnabled ? <div class="actions"><a class="btn" href={wa(message)}>Consultar disponibilidad</a><a class="btn btn-outline" href="/contacto">Contactar con Ili</a></div> : <p class="availability-note">{launchNote}</p>}{service.preStay && <a class="text-link prestay-link" href="#visita-previa">Visita previa obligatoria</a>}</div><Photo file={service.photo} alt={service.alt} class="detail-photo" eager sizes="(max-width: 760px) 95vw, 45vw" /></section>
+  <section class="wrap detail-hero"><div><p class="eyebrow">{commercialEnabled ? 'Cuidado personalizado · Valencia' : 'Propuesta del proyecto · Valencia'}</p><h1>{service.title}</h1><p class="lead">{commercialEnabled ? service.intro : plannedSummaries[service.slug]}</p>{commercialEnabled ? <div class="actions"><a class="btn" href={wa(message)}>Consultar disponibilidad</a><a class="btn btn-outline" href="/contacto">Contactar con Ili</a></div> : null}{service.preStay && <a class="text-link prestay-link" href="#visita-previa">Visita previa obligatoria</a>}</div><Photo file={service.photo} alt={service.alt} class="detail-photo" eager sizes="(max-width: 760px) 95vw, 45vw" /></section>
   <section class="section detail-section"><div class="wrap detail-grid"><div><h2>{commercialEnabled ? '¿Qué incluye?' : 'Qué contempla la propuesta'}</h2><ul class="check-list">{service.details.map(detail => <li>{detail}</li>)}</ul><h2>{commercialEnabled ? 'Cómo lo organizamos' : 'El enfoque de cuidado'}</h2><p>{commercialEnabled ? service.approach : plannedApproaches[service.slug]}</p></div><aside class="soft-box"><h2>¿Para quién es?</h2><p>{service.suitable}</p><p><strong>Zona:</strong> Valencia capital.</p>{commercialEnabled && <a class="text-link" href={wa(message)}>Pedir información</a>}</aside></div></section>
   {service.preStay && (
     <section class="section wrap" id="visita-previa" aria-labelledby="prestay-title">
@@ -28,7 +28,7 @@ const schema = [{ '@type': 'Service', '@id': site + path + '#servicio', name: se
       </div>
     </section>
   )}
-  <FAQ items={commercialEnabled ? service.faqs : [{ question: '¿Cuál es la disponibilidad de esta propuesta?', answer: 'La web presenta el enfoque del proyecto. Las reservas y contrataciones todavía no están habilitadas.' }]} />
+  {commercialEnabled && <FAQ items={service.faqs} />}
   <section class="section wrap"><div class="section-head"><h2>Otros cuidados que pueden interesarte</h2><a class="text-link" href="/servicios">Todos los servicios</a></div><div class="service-grid">{services.filter(s => s.slug !== service.slug).slice(0, 3).map(s => <ServiceCard service={s} />)}</div></section>
   <ContactCTA title={'¿Te interesa ' + service.name.toLowerCase() + '?'} text="Cuéntame las fechas y las necesidades de tu animal para valorar la disponibilidad." message={message} />
 </Base>

@@ -1,6 +1,5 @@
 import { commercialEnabled } from './legal';
 export { commercialEnabled };
-export const launchNote = 'Propuesta en preparación. Las reservas y contrataciones todavía no están disponibles en esta web.';
 import { PHONE_TEL, MAILTO_ADDRESS } from '../../constants/contact';
 
 export const site = 'https://www.iliasistentadeanimales.es';
@@ -10,6 +9,7 @@ export const formattedPhone = '+34 ' + PHONE_TEL.replace(/(\d{3})(\d{3})(\d{3})/
 export const email = MAILTO_ADDRESS;
 export const wa = (message = 'Hola Ili, me gustaría consultar disponibilidad para el cuidado de mi compañero animal.') =>
   'https://wa.me/' + phone.replace('+', '') + '?text=' + encodeURIComponent(message);
+export const waContact = () => wa('Hola Ili, me gustaría recibir información sobre tu proyecto.');
 export const mail = (subject = 'Consulta desde la web de Ili', body = 'Hola Ili, me gustaría recibir información.\n\nGracias.') =>
   'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
@@ -44,6 +44,6 @@ const commercialFaq = [
 
 export const faqHome = commercialEnabled ? commercialFaq : [
   { question: '¿Qué servicios contempla el proyecto?', answer: 'Paseos personalizados, guardería de día, alojamiento familiar, cuidado de gatos, cuidados especiales, visitas veterinarias, juegos cognitivos y acompañamiento emocional en duelo animal. Puedes conocer el enfoque de cada propuesta en sus respectivas páginas.' },
-  { question: '¿Se pueden reservar los servicios desde la web?', answer: 'No. La web es actualmente informativa. Los servicios descritos son propuestas del proyecto y las reservas y contrataciones no están habilitadas.' },
+  { question: '¿Cómo puedo contactar con Ili?', answer: 'Puedes encontrar sus canales de contacto en la página de contacto, incluidas las opciones de WhatsApp y correo electrónico.' },
   { question: '¿Dónde puedo leer sobre cuidados y bienestar animal?', answer: 'En la revista T.E.O. encontrarás artículos y recursos educativos sobre convivencia, bienestar animal y el vínculo humano-animal.' },
 ];

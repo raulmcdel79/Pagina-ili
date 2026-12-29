@@ -20,7 +20,7 @@ Sitio público multipágina de Ili. Generado en HTML estático con Astro para Ve
 - Los componentes React de la antigua SPA que siguen en la raíz son históricos y no se montan en producción. Las páginas legales de la fase informativa no muestran identificadores fiscales ni domicilio. Los diplomas ya publicados se conservan.
 
 ## Publicación
-La fase informativa es el modo predeterminado: mantiene las páginas de las propuestas, la revista, los artículos y la información de contacto editorial. No muestra precios, enlaces de reserva por WhatsApp ni datos fiscales.
+La fase informativa es el modo predeterminado: mantiene las páginas de las propuestas, la revista, los artículos y la información de contacto editorial. No muestra precios ni datos fiscales y no contiene un sistema para contratar o pagar. Incluye un enlace general de contacto por WhatsApp, sin mensaje de reserva preconfigurado.
 
 La activación comercial requiere completar y revisar previamente la situación fiscal y administrativa, y configurar en el entorno privado de producción `ILI_COMMERCIAL_ENABLED=true`, `ILI_LEGAL_REVIEWED=true`, `ILI_LEGAL_NIF`, `ILI_LEGAL_ADDRESS` e `ILI_LEGAL_REGISTRATION`. Los datos fiscales de configuración no se incorporan al repositorio público. La compilación impide una activación incompleta. Revisar también los textos legales antes del cambio.
 
