@@ -43,6 +43,11 @@ for(const [route,href] of refs){
   if(pages.has(uri))continue;
   try { const file=await stat(join(root,uri));assert(file.isFile(),route+' broken link '+href); }catch{assert(false,route+' broken link '+href);}
 }
+const vercel=JSON.parse(await readFile('vercel.json','utf8'));
+for(const redirect of vercel.redirects??[]){
+  assert(!pages.has(redirect.source),'Redirect source is still generated: '+redirect.source);
+  assert(pages.has(redirect.destination),'Redirect destination missing: '+redirect.destination);
+}
 const sitemap=load(await readFile(join(root,'sitemap.xml'),'utf8'),{xml:true});
 const locations=sitemap('loc').map((_,e)=>sitemap(e).text()).get();
 assert(locations.length===new Set(locations).size,'Duplicate sitemap URLs');

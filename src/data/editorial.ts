@@ -23,7 +23,7 @@ export const articles = [
     ], related: '/servicios/hotel-perros-valencia', relatedLabel: 'Consultar alojamiento familiar'
   },
   {
-    slug: 'elegir-cuidadora-mascotas', title: 'Qué preguntar antes de elegir una cuidadora de animales',
+    slug: 'elegir-cuidadora-animales', title: 'Qué preguntar antes de elegir una cuidadora de animales',
     description: 'Preguntas prácticas para conocer cómo se organiza el cuidado de tu animal y elegir una opción que respete sus necesidades.',
     image: 'cuidados-perro.png', alt: 'Ilustración de una cuidadora atendiendo a sus compañeros animales',
     intro: 'Confiar el cuidado de un compañero animal a otra persona exige tiempo y comunicación. Antes de decidir, conviene conversar sobre lo que realmente necesita.',
