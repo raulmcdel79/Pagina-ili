@@ -3,6 +3,7 @@ export type Service = {
   slug: string; name: string; title: string; description: string; intro: string;
   photo: string; alt: string; suitable: string; details: string[];
   approach: string; faqs: Faq[];
+  preStay?: { title: string; requirement: string; paragraphs: string[] };
 };
 export const services: Service[] = [
   {
@@ -38,14 +39,26 @@ export const services: Service[] = [
   {
     slug: 'hotel-perros-valencia', name: 'Alojamiento familiar',
     title: 'Hotel y alojamiento familiar para perros en Valencia',
-    description: 'Consulta el cuidado nocturno y las estancias familiares para perros en Valencia, con rutinas adaptadas y comunicación diaria.',
+    description: 'Hotel familiar para perros en Valencia, con rutinas adaptadas y comunicación diaria. Visita previa obligatoria con su tutor.',
     intro: 'Cuando viajas, quieres saber que tu compañero está acompañado y que sus rutinas se respetan. La propuesta de Ili es un cuidado familiar y sin jaulas, acordado con cada familia.',
     photo: 'ilustracion-alojamiento.webp', alt: 'Ilustración de un perro descansando en una cama acogedora dentro de un hogar',
     suitable: 'Para familias que tienen un viaje, un fin de semana fuera u otras fechas en las que necesitan organizar el cuidado de su perro.',
     details: ['Entorno de hogar y atención personalizada.', 'Rutinas de alimentación, paseo y descanso acordadas previamente.', 'Juego y compañía según el carácter del perro.', 'Actualizaciones sobre cómo está tu compañero.'],
-    approach: 'Antes de confirmar una estancia, revisamos sus hábitos, alimentación, necesidades particulares, compatibilidad y contactos de su familia. Consulta disponibilidad y condiciones para las fechas concretas.',
+    approach: 'Antes de confirmar una estancia, es imprescindible conocernos en una visita previa con tu perro. También revisamos sus hábitos, alimentación, necesidades particulares, compatibilidad y contactos de su familia. Consulta disponibilidad y condiciones para las fechas concretas.',
+    preStay: {
+      title: 'La importancia de conocernos antes de la estancia',
+      requirement: 'No se aceptan perros en el hotel sin una visita previa junto a su tutor. Sin este encuentro, no se puede realizar la estancia.',
+      paragraphs: [
+        'Para mí, una estancia en el hotel comienza mucho antes del día de llegada.',
+        'Por eso, siempre considero necesaria una visita previa junto al tutor, para que el animal tenga la oportunidad de conocer el espacio, explorar el entorno y familiarizarse conmigo sin la presión de tener que quedarse.',
+        'Durante esta visita, también es muy valioso que el animal pueda observar la interacción entre su tutor y yo, ya que esto puede ayudarle a construir una primera asociación positiva con el lugar y con la persona que estará a su cuidado.',
+        'Así, cuando llegue el momento de quedarse unos días, no estará entrando en un espacio completamente desconocido, sino regresando a un entorno que ya ha tenido la oportunidad de conocer.',
+        'Porque respetar sus tiempos, sus emociones y sus necesidades también forma parte de cuidar de él.'
+      ]
+    },
     faqs: [
-      { question: '¿Puedo consultar una estancia de varias noches?', answer: 'Sí. Indícame las fechas de entrada y salida para valorar disponibilidad y condiciones de la estancia.' },
+      { question: '¿Es obligatoria la visita previa antes de la estancia?', answer: 'Sí. La visita previa con el perro y su tutor es imprescindible para reservar una estancia en el hotel. No se aceptan perros sin ese encuentro, por respeto a su bienestar.' },
+      { question: '¿Puedo consultar una estancia de varias noches?', answer: 'Sí. Indícame las fechas de entrada y salida para valorar disponibilidad y organizar la visita previa obligatoria.' },
       { question: '¿Se mantienen sus rutinas?', answer: 'La idea es respetar sus horarios y rutinas en la medida en que se hayan acordado antes del cuidado.' },
       { question: '¿Cómo sabré si mi perro está bien?', answer: 'Mantendremos contacto durante la estancia con información y actualizaciones sobre su día.' }
     ]

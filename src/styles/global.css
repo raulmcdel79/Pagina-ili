@@ -156,6 +156,12 @@ ul,ol { padding-left: 1.35rem; }
 .detail-photo { aspect-ratio: 3/2; width: 100%; height: auto; object-fit: contain; border-radius: 16px; background: var(--soft); }
 .about-portrait .detail-photo { aspect-ratio: 1; }
 .detail-section { background: #f1e8e0; }
+.prestay-link { margin-top: 17px; }
+.prestay-note { max-width: 930px; margin-inline: auto; padding: clamp(24px, 5vw, 48px); border: 1px solid var(--line); border-left: 5px solid var(--rose); border-radius: 12px; background: var(--paper); }
+.prestay-note h2 { max-width: 780px; }
+.prestay-requirement { background: #f3e5dc; color: var(--ink); padding: 18px 22px; border-radius: 8px; line-height: 1.65; }
+.prestay-copy { max-width: 780px; color: var(--muted); margin-block: 25px; }
+.prestay-copy p:last-child { color: var(--ink); font-style: italic; }
 .detail-grid { display:grid; grid-template-columns:1.55fr 1fr; gap:50px; align-items:start; }
 .detail-grid h2 { margin-top: 25px; }
 .detail-grid h2:first-child { margin-top: 0; }
