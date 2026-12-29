@@ -7,7 +7,7 @@ import FAQ from '../components/FAQ.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { services } from '../data/services';
 import { testimonials, articles } from '../data/editorial';
-import { wa, faqHome, commercialEnabled, launchNote } from '../data/site';
+import { wa, faqHome, commercialEnabled, waContact } from '../data/site';
 ---
 <Base title="Cuidado de perros y gatos en Valencia | Ili" description={commercialEnabled ? "Cuidado personalizado de perros y gatos en Valencia. Paseos individuales, guardería, alojamiento familiar, cuidados especiales y acompañamiento en duelo animal con Ili." : "Conoce el proyecto de Ili en Valencia: cuidado consciente de perros y gatos, paseos, alojamiento familiar, duelo animal y recursos educativos de T.E.O."} path="/" image="foto-portada.png">
   <section class="hero wrap" id="inicio">
@@ -15,7 +15,7 @@ import { wa, faqHome, commercialEnabled, launchNote } from '../data/site';
       <p class="eyebrow"><span class="location-dot"></span> Valencia capital · Cuidado personalizado</p>
       <h1>Cuidado de perros y gatos en Valencia, <em>con cariño y respeto.</em></h1>
       <p class="lead">{commercialEnabled ? 'Soy Ili. Acompaño a tu perro o gato con una atención que respeta su carácter, sus rutinas y vuestro vínculo. Para que tú también puedas estar tranquilo.' : 'Soy Ili. Mi proyecto nace del respeto al carácter, las rutinas y el vínculo de cada animal con su familia.'}</p>
-      <div class="actions">{commercialEnabled ? <a class="btn" href={wa()}>Consultar disponibilidad</a> : <a class="btn" href="/servicios">Conocer el proyecto</a>}<a class="btn btn-outline" href={commercialEnabled ? "/servicios" : "/revista"}>{commercialEnabled ? "Ver servicios" : "Leer revista T.E.O."}</a></div>{!commercialEnabled && <p class="availability-note">{launchNote}</p>}
+      <div class="actions">{commercialEnabled ? <a class="btn" href={wa()}>Consultar disponibilidad</a> : <a class="btn" href={waContact()}>Contactar por WhatsApp</a>}<a class="btn btn-outline" href="/servicios">Ver servicios</a></div>
       <ul class="hero-checks"><li>Atención individualizada</li><li>Comunicación con las familias</li><li>Formación en bienestar animal</li></ul>
     </div>
     <div class="hero-visual">

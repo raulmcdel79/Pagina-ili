@@ -42,7 +42,9 @@ async function walk(dir){
       if(process.env.VERCEL_ENV!=='preview'&&!route.startsWith('/legal/')&&route!=='/404')assert(!noindex,route+' inadvertently noindex');
       if(route.startsWith('/legal/')||route==='/404')assert(noindex,route+' should not be indexed');
       if(!commercialEnabled) {
-        assert(!$('a[href^="https://wa.me/"],a[href^="tel:"]').length,route+' commercial contact link in informational mode');
+        assert(!$('a[href^="tel:"]').length,route+' telephone booking link in informational mode');
+        $('a[href^="https://wa.me/"]').each((_,e)=>{const u=new URL(e.attribs.href);assert(u.searchParams.get('text')==='Hola Ili, me gustaría recibir información sobre tu proyecto.',route+' WhatsApp link is not the general contact message');});
+        assert(!$('.availability-note').length,route+' unwanted availability banner');
         assert(!/35\s?€|130\s?€/.test(mainContent.text()),route+' commercial price visible');
         assert(!$('script[type="application/ld+json"]').text().includes('"@type":"Offer"'),route+' commercial offer in schema');
       }
