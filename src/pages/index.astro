@@ -9,13 +9,13 @@ import { services } from '../data/services';
 import { testimonials, articles } from '../data/editorial';
 import { wa, faqHome, commercialEnabled, waContact } from '../data/site';
 ---
-<Base title="Cuidado de perros y gatos en Valencia | Ili" description={commercialEnabled ? "Cuidado personalizado de perros y gatos en Valencia. Paseos individuales, guardería, alojamiento familiar, cuidados especiales y acompañamiento en duelo animal con Ili." : "Conoce el proyecto de Ili en Valencia: cuidado consciente de perros y gatos, paseos, alojamiento familiar, duelo animal y recursos educativos de T.E.O."} path="/" image="foto-portada.png">
+<Base title="Cuidado de perros y gatos en Valencia | ATAD · Ili" description={commercialEnabled ? "Cuidado personalizado de perros y gatos en Valencia. Paseos individuales, guardería, alojamiento familiar, cuidados especiales y acompañamiento en duelo animal con Ili." : "Paseos, guardería, alojamiento familiar, cuidado de gatos y duelo animal en Valencia capital. Conocé a Ili y escribile por WhatsApp."} path="/" image="foto-portada.png">
   <section class="hero wrap" id="inicio">
     <div class="hero-copy">
       <p class="eyebrow"><span class="location-dot"></span> Valencia capital · Cuidado personalizado</p>
       <h1>Cuidado de perros y gatos en Valencia, <em>con cariño y respeto.</em></h1>
       <p class="lead">{commercialEnabled ? 'Soy Ili. Acompaño a tu perro o gato con una atención que respeta su carácter, sus rutinas y vuestro vínculo. Para que tú también puedas estar tranquilo.' : 'Soy Ili. Mi proyecto nace del respeto al carácter, las rutinas y el vínculo de cada animal con su familia.'}</p>
-      <div class="actions">{commercialEnabled ? <a class="btn" href={wa()}>Consultar disponibilidad</a> : <a class="btn" href={waContact()}>Contactar por WhatsApp</a>}<a class="btn btn-outline" href="/servicios">Ver servicios</a></div>
+      <div class="actions">{commercialEnabled ? <a class="btn" href={wa()}>Escribime por WhatsApp</a> : <a class="btn" href={waContact()}>Escribime por WhatsApp</a>}<a class="btn btn-outline" href="/servicios">Ver servicios</a></div>
       <ul class="hero-checks"><li>Atención individualizada</li><li>Comunicación con las familias</li><li>Formación en bienestar animal</li></ul>
     </div>
     <div class="hero-visual">
@@ -23,6 +23,7 @@ import { wa, faqHome, commercialEnabled, waContact } from '../data/site';
     </div>
   </section>
   <section class="value-strip"><div class="wrap value-inner"><p><a href="/servicios"><strong>Paseos y cuidados</strong><span>En Valencia capital</span></a></p><p><a href="/sobre-ili"><strong>Conoce a Ili</strong><span>Experiencia y formación</span></a></p><p><a href="/duelo-animal"><strong>Duelo animal</strong><span>Escucha y acompañamiento</span></a></p></div></section>
+  <section class="section reviews-section" id="opiniones"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Opiniones de familias</p><h2>Familias de Valencia que confían en Ili.</h2></div><a class="text-link" href="/opiniones">Leer todos los testimonios</a></div><div class="review-grid">{[testimonials[1],testimonials[0],testimonials[2]].map(review => <Review review={review} short />)}</div></div></section>
   <section class="section wrap" id="servicios">
     <div class="section-head"><div><p class="eyebrow">Servicios</p><h2>A su lado, cuando no puedes estar.</h2><p>{commercialEnabled ? 'Elige el cuidado que necesitas. Lo adaptamos a tu compañero y a tu situación.' : 'Conoce las distintas propuestas de cuidado que forman parte del proyecto.'}</p></div><a class="text-link" href="/servicios">Todos los servicios</a></div>
     <div class="service-grid">{services.slice(0, 6).map(service => <ServiceCard service={service} />)}</div>
@@ -37,8 +38,8 @@ import { wa, faqHome, commercialEnabled, waContact } from '../data/site';
   <section class="section wrap" id="sobre-ili">
     <div class="feature-grid reverse"><div class="feature-copy"><p class="eyebrow">Sobre mí</p><h2>Hola, soy Iliana.</h2><p>Nací en Uruguay y me formé en Enfermería y Comunicación Social. Mi compañero Teo me enseñó cuánto puede transformar la vida el vínculo entre humanos y animales.</p><p>Mi formación en etología, psicología canina, nutrición animal y acompañamiento en duelo me ayuda a cuidar desde una mirada humana, sensible y respetuosa.</p><a class="text-link" href="/sobre-ili">Conoce mi historia y formación</a></div><figure class="about-portrait"><Photo file="sobre-ili.png" alt="Iliana Nicolón abrazando a Teo" class="feature-photo" sizes="(max-width: 680px) 90vw, 45vw" /><figcaption>Iliana y Teo</figcaption></figure></div>
   </section>
-  <section class="section reviews-section" id="opiniones"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Opiniones de familias</p><h2>Historias que nos acompañan.</h2></div><a class="text-link" href="/opiniones">Leer todos los testimonios</a></div><div class="review-grid">{[testimonials[1],testimonials[0],testimonials[2]].map(review => <Review review={review} />)}</div></div></section>
-  <section class="section wrap" id="revista"><div id="revista-cards"></div><div class="section-head"><div><p class="eyebrow">Revista T.E.O.</p><h2>Transforma, educa, orienta.</h2><p>Ideas para cuidar y comprender mejor a nuestros compañeros.</p></div><a class="text-link" href="/revista">Ver revista y artículos</a></div><div class="article-grid">{articles.map(article => <article class="article-card"><a href={'/revista/' + article.slug}><Photo file={article.image} alt={article.alt} sizes="(max-width: 680px) 100vw, 33vw" /><h3>{article.title}</h3></a><p>{article.description}</p></article>)}</div></section>
+
+  <section class="section wrap" id="revista"><div id="revista-cards"></div><div class="section-head"><div><p class="eyebrow">Revista T.E.O.</p><h2>Transforma, educa, orienta.</h2><p>Ideas para cuidar y comprender mejor a nuestros compañeros.</p></div><a class="text-link" href="/revista">Ver revista y artículos</a></div><div class="article-grid">{articles.slice(0, 3).map(article => <article class="article-card"><a href={'/revista/' + article.slug}><Photo file={article.image} alt={article.alt} sizes="(max-width: 680px) 100vw, 33vw" /><h3>{article.title}</h3></a><p>{article.description}</p></article>)}</div></section>
   <FAQ items={faqHome} title="Preguntas frecuentes sobre el cuidado animal" />
   <div id="contact-header"></div><ContactCTA />
 </Base>

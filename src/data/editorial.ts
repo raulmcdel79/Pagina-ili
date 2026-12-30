@@ -45,5 +45,41 @@ export const articles = [
       { title: 'Pedir compañía también es una opción', text: 'No tienes por qué explicar tu dolor a quienes no lo comprenden. Puedes buscar personas de confianza, una escucha respetuosa o acompañamiento especializado en el vínculo humano-animal.' },
       { title: 'Cada proceso tiene su ritmo', text: 'El acompañamiento emocional no sustituye la atención de profesionales de la salud mental. Si necesitas apoyo clínico, busca un profesional cualificado.' }
     ], related: '/duelo-animal', relatedLabel: 'Conocer el acompañamiento en duelo'
+  },
+  {
+    slug: 'paseos-perros-valencia-precio', title: 'Paseador de perros en Valencia: qué influye en el precio de un paseo',
+    description: 'Duración, frecuencia, zona y necesidades del perro: qué conviene consultar antes de organizar un paseo personalizado en Valencia.',
+    image: 'ilustracion-paseos.webp', alt: 'Ilustración de una cuidadora paseando a un perro',
+    intro: 'Cuando buscamos ayuda para pasear a nuestro perro, es natural preguntarse cuánto cuesta. Antes de comparar precios, conviene entender qué estamos comparando.',
+    sections: [
+      { title: 'El tiempo y el ritmo', text: 'Un paseo de determinada duración no siempre significa la misma experiencia. Un perro puede preferir olfatear despacio o necesitar más oportunidades de explorar. Preguntá por la duración y cómo se adapta a sus necesidades.' },
+      { title: 'La frecuencia y la zona', text: 'Un paseo puntual y una rutina semanal pueden requerir una organización diferente. Compartí el barrio, los días y los horarios aproximados para poder concretar qué opción tiene sentido.' },
+      { title: 'Qué incluye', text: 'Averiguá si el paseo es individual, cómo se acuerda el recorrido, qué ocurre ante un día complicado y cómo recibirás información sobre tu compañero.' },
+      { title: 'Una consulta más útil', text: 'Para hablar con Ili sobre el precio de un paseo en Valencia, contale qué duración y frecuencia tenés en mente, su edad y su barrio. La propuesta se puede valorar con esos datos, sin asumir que todos los perros necesitan lo mismo.' }
+    ], related: '/servicios/paseador-perros-valencia', relatedLabel: 'Conocer los paseos personalizados de Ili'
+  },
+  {
+    slug: 'elegir-guarderia-canina-valencia', title: 'Guardería canina en Valencia: cómo saber si es adecuada para tu perro',
+    description: 'Qué preguntar sobre descanso, convivencia, adaptación y comunicación antes de elegir una guardería canina para tu perro en Valencia.',
+    image: 'ilustracion-guarderia.webp', alt: 'Ilustración de perros jugando con una cuidadora',
+    intro: 'Una guardería puede ser una opción cuando necesitamos organizar el cuidado de nuestro perro durante el día. Lo importante es encontrar un entorno que respete su forma de ser.',
+    sections: [
+      { title: 'No todos los perros necesitan jugar todo el día', text: 'El descanso también forma parte de su bienestar. Preguntá cómo se alternan los momentos de actividad y tranquilidad y qué posibilidades hay de adaptarlos a cada perro.' },
+      { title: 'Convivencia y compatibilidad', text: 'Contá cómo se relaciona con otros perros y personas. Un encuentro tranquilo para conocer el entorno y la cuidadora puede aportar más información que esperar que todos se adapten igual.' },
+      { title: 'Respetar sus rutinas', text: 'Compartí horarios de comida, descanso y costumbres. Acordá qué pertenencias llevar y cómo se organizará el día.' },
+      { title: 'La tranquilidad de su familia', text: 'Preguntá cómo recibirás noticias y cómo se comunicaría cualquier incidencia. Elegir con calma ayuda a construir una relación de confianza entre el tutor, el perro y quien lo cuida.' }
+    ], related: '/servicios/guarderia-canina-valencia', relatedLabel: 'Conocer la guardería diurna de Ili'
+  },
+  {
+    slug: 'cuidado-gatos-vacaciones', title: 'Cuidado de gatos en vacaciones: cómo preparar su rutina',
+    description: 'Una guía para organizar los cuidados de tu gato durante tus vacaciones: carácter, alimentación, arenero, compañía y comunicación.',
+    image: 'ilustracion-gatos.webp', alt: 'Ilustración de una cuidadora junto a un gato',
+    intro: 'Preparar una ausencia cuando convivimos con un gato empieza por comprender aquello que le da seguridad: su entorno, sus horarios y sus propias preferencias.',
+    sections: [
+      { title: 'Conocé sus costumbres', text: 'Anotá sus horarios de alimentación, la ubicación del agua y el arenero, los lugares donde descansa y cómo suele pedir compañía. No hace falta forzar el contacto si prefiere mantenerse a distancia.' },
+      { title: 'Organizá las necesidades cotidianas', text: 'Dejá accesibles los artículos que necesitará, acordá cómo se gestionarán sus cuidados y compartí cualquier pauta relevante de su veterinario.' },
+      { title: 'Comentá las opciones antes de viajar', text: 'No todos los gatos se sienten igual ante los cambios. Hablá con quien vaya a cuidarlo para valorar qué modalidad se puede adaptar a su carácter, a la duración de tu ausencia y a sus necesidades.' },
+      { title: 'Mantené una comunicación sencilla', text: 'Acordá cómo recibir noticias y qué datos facilitar para que sea fácil contactar contigo o con su clínica si fuera necesario. Una buena preparación ayuda a disfrutar del viaje con más tranquilidad.' }
+    ], related: '/servicios/cuidado-gatos-valencia', relatedLabel: 'Conocer el cuidado de gatos de Ili'
   }
 ];

@@ -3,13 +3,13 @@ export { commercialEnabled };
 import { PHONE_TEL, MAILTO_ADDRESS } from '../../constants/contact';
 
 export const site = 'https://www.iliasistentadeanimales.es';
-export const brand = 'Ili · Asistencia a tutores de animales';
+export const brand = 'ATAD · Iliana Nicolón';
 export const phone = '+34' + PHONE_TEL.replace(/\D/g, '');
 export const formattedPhone = '+34 ' + PHONE_TEL.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
 export const email = MAILTO_ADDRESS;
 export const wa = (message = 'Hola Ili, me gustaría consultar disponibilidad para el cuidado de mi compañero animal.') =>
   'https://wa.me/' + phone.replace('+', '') + '?text=' + encodeURIComponent(message);
-export const waContact = () => wa('Hola Ili, me gustaría recibir información sobre tu proyecto.');
+export const waContact = (topic?: string) => wa(topic ? 'Hola Ili, me gustaría recibir información sobre ' + topic + '.' : 'Hola Ili, me gustaría recibir información sobre tu proyecto.');
 export const mail = (subject = 'Consulta desde la web de Ili', body = 'Hola Ili, me gustaría recibir información.\n\nGracias.') =>
   'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
 
@@ -21,9 +21,9 @@ export const social = [
 
 export const organization = {
   '@type': 'Organization', '@id': site + '/#organizacion',
-  name: 'Ili · A.T.A.D. Asistencia a Tutores de Animales Domésticos',
+  name: 'Ili · ATAD Asistencia a Tutores de Animales Domésticos',
   url: site + '/', logo: site + '/imagenes/logo.png',
-  ...(commercialEnabled ? { telephone: phone } : {}), email,
+  telephone: phone, email,
   areaServed: { '@type': 'City', name: 'Valencia', containedInPlace: { '@type': 'Country', name: 'España' } },
   sameAs: social.map(s => s.href),
 };

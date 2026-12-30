@@ -5,16 +5,23 @@ import FAQ from '../../components/FAQ.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { services, plannedSummaries, plannedApproaches } from '../../data/services';
+import { serviceGuides } from '../../data/service-guides';
+import { articles, testimonials } from '../../data/editorial';
+import Review from '../../components/Review.astro';
 import { site, organization, wa, commercialEnabled } from '../../data/site';
 export function getStaticPaths() { return services.map(service => ({ params: { slug: service.slug }, props: { service } })); }
 const { service } = Astro.props;
 const path = '/servicios/' + service.slug;
-const message = 'Hola Ili, me gustaría consultar disponibilidad y condiciones para ' + service.name.toLowerCase() + '.';
+const guide = serviceGuides[service.slug];
+const message = 'Hola Ili, me gustaría recibir información sobre ' + service.name.toLowerCase() + '.';
+const related = articles.filter(a => a.related === path || guide.reading.includes(a.slug));
+const faqItems = [...service.faqs.map(f => ({question: f.question.replace('reservar', 'consultar'), answer: f.answer})), ...(!service.faqs.some(f => /cuánto cuesta|precio/i.test(f.question)) ? [{question:'¿Dónde puedo consultar el precio?',answer:guide.price}] : [])];
+const faqSchema = { '@type': 'FAQPage', '@id': site + path + '#preguntas', mainEntity: faqItems.map(item => ({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}})) };
 const schema = [{ '@type': 'Service', '@id': site + path + '#servicio', name: service.title, description: service.description, url: site + path, provider: { '@id': organization['@id'] }, areaServed: { '@type': 'City', name:'Valencia' }, image: site + '/imagenes/' + service.photo }];
 ---
-<Base title={service.title + ' | Ili'} description={commercialEnabled ? service.description : 'Propuesta del proyecto de Ili en Valencia: ' + plannedSummaries[service.slug]} path={path} image={service.photo} schema={commercialEnabled ? schema : []} breadcrumbs={[{name:'Servicios',path:'/servicios'},{name:service.name,path}]}>
-  <section class="wrap detail-hero"><div><p class="eyebrow">{commercialEnabled ? 'Cuidado personalizado · Valencia' : 'Propuesta del proyecto · Valencia'}</p><h1>{service.title}</h1><p class="lead">{commercialEnabled ? service.intro : plannedSummaries[service.slug]}</p>{commercialEnabled ? <div class="actions"><a class="btn" href={wa(message)}>Consultar disponibilidad</a><a class="btn btn-outline" href="/contacto">Contactar con Ili</a></div> : null}{service.preStay && <a class="text-link prestay-link" href="#visita-previa">Visita previa obligatoria</a>}</div><Photo file={service.photo} alt={service.alt} class="detail-photo" eager sizes="(max-width: 760px) 95vw, 45vw" /></section>
-  <section class="section detail-section"><div class="wrap detail-grid"><div><h2>{commercialEnabled ? '¿Qué incluye?' : 'Qué contempla la propuesta'}</h2><ul class="check-list">{service.details.map(detail => <li>{detail}</li>)}</ul><h2>{commercialEnabled ? 'Cómo lo organizamos' : 'El enfoque de cuidado'}</h2><p>{commercialEnabled ? service.approach : plannedApproaches[service.slug]}</p></div><aside class="soft-box"><h2>¿Para quién es?</h2><p>{service.suitable}</p><p><strong>Zona:</strong> Valencia capital.</p>{commercialEnabled && <a class="text-link" href={wa(message)}>Pedir información</a>}</aside></div></section>
+<Base title={service.title + ' | ATAD'} description={service.description} path={path} image={service.photo} schema={[...(commercialEnabled ? schema : []), faqSchema]} breadcrumbs={[{name:'Servicios',path:'/servicios'},{name:service.name,path}]}>
+  <section class="wrap detail-hero"><div><p class="eyebrow">Cuidado personalizado · Valencia</p><h1>{service.title}</h1><p class="lead">{commercialEnabled ? service.intro : plannedSummaries[service.slug]}</p><div class="actions"><a class="btn" href={wa(message)}>Escribime por WhatsApp</a><a class="btn btn-outline" href="/contacto">Datos de contacto</a></div>{service.preStay && <a class="text-link prestay-link" href="#visita-previa">Visita previa obligatoria</a>}</div><Photo file={service.photo} alt={service.alt} class="detail-photo" eager sizes="(max-width: 760px) 95vw, 45vw" /></section>
+  <section class="section detail-section"><div class="wrap detail-grid"><div><h2>{commercialEnabled ? '¿Qué incluye?' : 'Qué contempla la propuesta'}</h2><ul class="check-list">{service.details.map(detail => <li>{detail}</li>)}</ul><h2>{commercialEnabled ? 'Cómo lo organizamos' : 'El enfoque de cuidado'}</h2><p>{commercialEnabled ? service.approach : plannedApproaches[service.slug]}</p></div><aside class="soft-box"><h2>¿Para quién es?</h2><p>{service.suitable}</p><p><strong>Zona:</strong> Valencia capital.</p><a class="text-link" href={wa(message)}>Pedir información</a></aside></div></section>
   {service.preStay && (
     <section class="section wrap" id="visita-previa" aria-labelledby="prestay-title">
       <div class="prestay-note">
@@ -28,7 +35,10 @@ const schema = [{ '@type': 'Service', '@id': site + path + '#servicio', name: se
       </div>
     </section>
   )}
-  {commercialEnabled && <FAQ items={service.faqs} />}
+  <section class="section wrap" aria-labelledby="service-guide"><div class="section-head"><div><h2 id="service-guide">Antes de hablar con Ili</h2><p>{guide.intro}</p></div></div><div class="contact-grid"><div class="soft-box"><h3>Qué conviene compartir</h3><ul class="check-list">{guide.prepare.map(item => <li>{item}</li>)}</ul></div><div class="soft-box"><h3>Precio y condiciones</h3><p>{guide.price}</p><p>Zona: Valencia capital. Contame el barrio al escribir.</p><a class="text-link" href={wa(message)}>Consultar por WhatsApp</a></div></div></section>
+  <FAQ items={faqItems} />
+  <section class="section wrap"><div class="soft-box"><h2>La confianza de las familias</h2>{service.slug === 'hotel-perros-valencia' ? <Review review={testimonials[1]} short /> : service.slug === 'cuidado-gatos-valencia' ? <Review review={testimonials[2]} short /> : <p>Conocé las experiencias de familias que han compartido su camino con Ili, en cuidados cotidianos y acompañamiento.</p>}<a class="text-link" href="/opiniones">Leer las opiniones</a></div></section>
+  {related.length > 0 && <section class="section wrap compact"><h2>También te puede interesar</h2><ul class="related-reading">{related.map(article => <li><a class="text-link" href={'/revista/' + article.slug}>{article.title}</a></li>)}</ul></section>}
   <section class="section wrap"><div class="section-head"><h2>Otros cuidados que pueden interesarte</h2><a class="text-link" href="/servicios">Todos los servicios</a></div><div class="service-grid">{services.filter(s => s.slug !== service.slug).slice(0, 3).map(s => <ServiceCard service={s} />)}</div></section>
-  <ContactCTA title={'¿Te interesa ' + service.name.toLowerCase() + '?'} text="Cuéntame las fechas y las necesidades de tu animal para valorar la disponibilidad." message={message} />
+  <ContactCTA title={'¿Hablamos de ' + service.name.toLowerCase() + '?'} text="Contame qué necesita tu compañero y en qué zona de Valencia estás." message={message} />
 </Base>

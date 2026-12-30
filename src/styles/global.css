@@ -271,3 +271,11 @@ ul,ol { padding-left: 1.35rem; }
 
 /* Publication status for the informational phase. */
 .availability-note { color: #66544a; background: #f0e5d8; border-left: 3px solid #a68b73; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 1rem; font-size: 0.94rem; line-height: 1.6; }
+
+/* Direct contact, visible even while reading long service pages. */
+.floating-contact {position:fixed; right:max(16px,env(safe-area-inset-right)); bottom:calc(16px + env(safe-area-inset-bottom)); z-index:30; display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:11px 17px; border:1px solid #fffdfa; border-radius:999px; background:#385743; color:white; box-shadow:0 3px 17px #271a1430; font:650 .9rem system-ui,sans-serif;}
+.floating-contact:hover {background:#294533;color:white;}
+.floating-contact span {font-size:1.04rem;}
+.site-footer {padding-bottom:72px;}
+.related-reading {display:grid;gap:12px;padding-left:1.3rem;}
+@media (max-width:680px) {.floating-contact {min-height:44px;padding:10px 14px;font-size:.83rem;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));}}
