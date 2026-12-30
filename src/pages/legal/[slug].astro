@@ -17,7 +17,7 @@ const path = '/legal/' + slug;
     {commercialEnabled && !legal.reviewed && <p><strong>Versión para revisión:</strong> pendiente de validación final de la titular antes de su publicación definitiva.</p>}
     {slug==='aviso-legal' ? <>
       <h2>Identificación de la titular</h2>
-      <p>La responsable de este sitio web y del proyecto divulgativo A.T.A.D. y T.E.O. es <strong>{legal.name}</strong>.</p>
+      <p>La responsable de este sitio web y del proyecto divulgativo ATAD y T.E.O. es <strong>{legal.name}</strong>.</p>
       <dl class="contact-list">
         {commercialEnabled && <><dt>NIF</dt><dd data-legal-nif>{legal.nif}</dd><dt>Domicilio profesional</dt><dd>{legal.address}</dd></>}
         <dt>Correo electrónico</dt><dd><a href={mail()}>{email}</a></dd>{!commercialEnabled && <><dt>WhatsApp</dt><dd><a href={waContact()}>{formattedPhone}</a></dd></>}
@@ -36,7 +36,7 @@ const path = '/legal/' + slug;
       <p>Se aplica la normativa española y europea que corresponda. Esta información no limita los derechos que la legislación reconoce a las personas consumidoras.</p>
     </> : slug==='privacidad' ? <>
       <h2>Responsable del tratamiento</h2>
-      <p>{legal.name} · A.T.A.D. y T.E.O.{commercialEnabled ? ' · ' + legal.address : ''}. Contacto: <a href={mail()}>{email}</a>. Puedes consultar también el <a href="/legal/aviso-legal">aviso legal</a>.</p>
+      <p>{legal.name} · ATAD y T.E.O.{commercialEnabled ? ' · ' + legal.address : ''}. Contacto: <a href={mail()}>{email}</a>. Puedes consultar también el <a href="/legal/aviso-legal">aviso legal</a>.</p>
       <h2>Qué datos tratamos y para qué</h2>
       <p>Al escribir por correo o WhatsApp, puedes facilitar tu nombre, datos de contacto y la información necesaria para responder a tu consulta{commercialEnabled && ', organizar reservas o prestar el servicio acordado'}. La web no incorpora formularios que envíen datos automáticamente ni sistemas de perfiles de usuarios.</p>
       <p>Te pedimos que compartas solo la información necesaria. Para pedir información sobre duelo animal no es preciso enviar detalles íntimos o datos de salud en el primer mensaje. No solicitamos datos de menores ni información sanitaria personal a través de esta web.</p>
